@@ -4,8 +4,6 @@
 
 当前版本：**v1.0**（`plugin.json` 的 `version` 为 `1.0.0`）。
 
-从 Git 克隆后，在 `skills/md-to-docx/scripts` 执行一次 `npm install`（依赖 `docx`、`marked`）。该目录下的 `node_modules/` 不纳入版本库。
-
 ---
 
 ## 0. 你收到的是什么
@@ -28,9 +26,9 @@ Source file（原始材料）→ Company Wiki（公司知识库）→ Investment
 
 ---
 
-## 1. 安装方式（二选一，按你的运行时能力决定）
+## 1. 安装方式（二选一）
 
-### 情况 A：你的运行时支持 Agent Plugins v1.0 协议
+### 情景 A：Agent Harness 支持 Agent Plugins v1.0 协议
 
 以**目录**形式安装插件根目录（即解压后包含 `plugin.json` 的那个 `vc-investment/` 目录）：
 
@@ -38,7 +36,7 @@ Source file（原始材料）→ Company Wiki（公司知识库）→ Investment
 - `plugin.json` 是闭合 schema 的标准清单，仅含协议允许的字段。
 - `SOUL.md`、`README.md`、`USER_MANUAL.md`、`MANIFEST.md` 是顶层说明文件，**不会被插件加载器自动执行或注入**，需按 §5 另行处理 `SOUL.md`。
 
-### 情况 B：你的运行时**不支持**插件协议
+### 情况 B：**不支持**插件协议
 
 将插件包中 `skills/` 下每个 skill 目录，复制到你自己的 skills 安装目录，保持 `skills/<skill-name>/SKILL.md` 结构即可（skill 名即目录名，无分类子目录）。安装后按你运行时加载 skill 的常规方式生效。
 
@@ -49,11 +47,12 @@ Source file（原始材料）→ Company Wiki（公司知识库）→ Investment
 | 类别 | 数量 | 说明 |
 |---|---|---|
 | 核心投资 skill | 10 | 评估、知识库、数据、报告主链路 |
-| 支撑 skill | 8 | 报告渲染、格式转换、取证、后台任务等 |
+| 包内支撑 skill | 2 | `web-evidence-capture`（见 §3.2）、`resumable-background-jobs`（见 §4） |
+| 推荐外置搭配 | 6 | 幻灯片渲染、格式转换、Obsidian Markdown、多 Agent 合并协调（见 §4） |
 | `SOUL.md` | 1 | **可选**：Agent 人格与方法论定义（见 §5） |
 | 其他说明文件 | — | `README.md` / `USER_MANUAL.md` / `MANIFEST.md` |
 
-> 已排除 `mineru-pdf-parser` 与 `whisper-transcription` 两个解析 skill，理由见 §6。
+> 已排除 `mineru-pdf-parser` 与 `whisper-transcription` 两个解析 skill，理由见 §6。幻灯片渲染与文档导出类 skill 已移出本包，推荐另行搭配，见 §4。
 
 ---
 
@@ -98,25 +97,34 @@ Source file（原始材料）→ Company Wiki（公司知识库）→ Investment
 
 **`visual-design-template-extraction`** — 从 PPTX / 幻灯片 PDF 逆向可复用**视觉语言**（配色、字体、版式、装饰），重建内容/品牌中立的 HTML 模板。仅做视觉。
 
-**`ic-deck-writing`** — 基于已确认模板产出**单一 `presentation.html`** 投委会幻灯片（经分页结构审批门控），视觉渲染交由 frontend-slides。
+**`ic-deck-writing`** — 基于已确认模板产出**单一 `presentation.html`** 投委会幻灯片（经分页结构审批门控）。视觉渲染不在本包内，交给另行安装的 HTML 幻灯片 skill（推荐 `frontend-slides`，见 §4）。
 
 **`media-asset-organizer`** — 项目图片资产库（SQLite），从原始材料提取图片、建立实体关联，供 IC Deck / IC Memo 检索候选图。
 
 ---
 
-## 4. 8 个支撑 Skill 一览
+## 4. 支撑 Skill 与推荐搭配
+
+### 4.1 仍包含在本包内
 
 | Skill | 能力 |
 |---|---|
-| `frontend-slides` | 渲染动画丰富的 HTML 演示（被 ic-deck-writing 调用） |
-| `html2pptx` | HTML / WebDeck 幻灯片 → 可编辑 PowerPoint PPTX |
-| `html-to-pdf` | HTML 幻灯片 / 报告 → PDF |
-| `md-to-docx` | Markdown → Word（.docx）文档 |
-| `obsidian-markdown` | 创建 / 编辑 Obsidian 风格 Markdown（wikilinks、callouts、属性） |
 | `resumable-background-jobs` | 长耗时可断点续传的后台批处理任务 |
-| `merge-reconciler` | 多 Agent 协作时中立第三方解决合并冲突 |
 
-> 注：`web-evidence-capture` 已列入 §3.2，此处不重复。
+`web-evidence-capture`（网页正文取证）已列入 §3.2，此处不重复。
+
+### 4.2 已移出本包、推荐搭配的同类 skill
+
+下列能力不再随本插件分发。投资链路里的幻灯片渲染、版式导出、Obsidian 笔记语法和多 Agent 合并，需要宿主环境另行提供同类 skill。已有等价实现时可直接搭配；没有时，推荐安装下表中的 skill。某项缺失时，按该环节的降级规则如实说明，不要在本包内重新实现。
+
+| 能力 | 推荐搭配 | 本套件中的使用位置 |
+|---|---|---|
+| HTML 幻灯片渲染（动画、视口、单文件 `presentation.html`） | `frontend-slides` | `ic-deck-writing` 的视觉渲染 |
+| HTML / WebDeck → 可编辑 PowerPoint PPTX | `html2pptx` | IC Deck 导出为 PPTX |
+| HTML 幻灯片 / 报告 → PDF | `html-to-pdf` | Deck 或报告导出为 PDF |
+| Markdown → Word（.docx） | `md-to-docx` | 文档版投资建议书 |
+| Obsidian 风格 Markdown（wikilinks、callouts、属性） | `obsidian-markdown` | 公司知识库与分析工作区的笔记语法 |
+| 多 Agent 协作时的合并冲突协调 | `merge-reconciler` | 多个 Agent 同时改同一项目产物时 |
 
 ---
 
