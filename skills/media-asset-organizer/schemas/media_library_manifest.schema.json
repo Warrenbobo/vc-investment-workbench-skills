@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:media-asset-organizer:media-library-manifest:1.2.0",
+  "title": "Media Library Manifest v1.2",
+  "description": "Project identity, authorized storage roots, canonical SQLite store and derived JSON-export synchronization state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_identity",
+    "library_root",
+    "source_roots",
+    "parsed_roots",
+    "storage_policy",
+    "catalog_file",
+    "markdown_file",
+    "catalog_version",
+    "taxonomy_version",
+    "next_image_sequence",
+    "processing_state",
+    "created_at",
+    "updated_at",
+    "index_file",
+    "index_schema_version",
+    "index_status",
+    "catalog_sha256",
+    "index_built_at",
+    "indexed_asset_count",
+    "indexed_occurrence_count",
+    "indexed_entity_count",
+    "fts5_status",
+    "fts5_unicode61_status",
+    "fts5_trigram_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "display_name",
+        "legal_name",
+        "aliases"
+      ],
+      "properties": {
+        "display_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "legal_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "library_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_roots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/root"
+      }
+    },
+    "parsed_roots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/root"
+      }
+    },
+    "storage_policy": {
+      "const": "reference_originals_extract_to_library"
+    },
+    "catalog_file": {
+      "const": "media_asset_catalog.json"
+    },
+    "markdown_file": {
+      "const": "media_asset_catalog.md"
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "next_image_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "last_scan_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_successful_update_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_run_mode": {
+      "enum": [
+        "initial_build",
+        "incremental_update",
+        "targeted_organization",
+        "catalog_lookup",
+        "initialize",
+        "analyze",
+        "index",
+        "retrieve",
+        "validate",
+        "unknown"
+      ]
+    },
+    "processing_state": {
+      "enum": [
+        "running",
+        "completed",
+        "completed_with_warnings",
+        "blocked",
+        "failed",
+        "idle"
+      ]
+    },
+    "resolution_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "read_authorization": {
+      "enum": [
+        "confirmed",
+        "partial",
+        "not_confirmed",
+        "unknown"
+      ]
+    },
+    "write_authorization": {
+      "enum": [
+        "confirmed",
+        "not_confirmed",
+        "unknown"
+      ]
+    },
+    "runtime_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "index_file": {
+      "const": "media_asset_index.sqlite"
+    },
+    "index_schema_version": {
+      "const": "1.2.0"
+    },
+    "index_status": {
+      "enum": [
+        "current",
+        "missing",
+        "corrupted",
+        "unsupported"
+      ]
+    },
+    "catalog_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "index_built_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "indexed_asset_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "indexed_occurrence_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "indexed_entity_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "fts5_status": {
+      "enum": [
+        "available",
+        "partial",
+        "unavailable",
+        "unsupported",
+        "not_checked"
+      ]
+    },
+    "navigation_generated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "fts5_unicode61_status": {
+      "enum": [
+        "available",
+        "unavailable",
+        "not_checked"
+      ]
+    },
+    "fts5_trigram_status": {
+      "enum": [
+        "available",
+        "unavailable",
+        "not_checked"
+      ]
+    },
+    "project_root": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "project_root_path_type": {
+      "enum": [
+        "absolute",
+        "project_relative",
+        "unknown"
+      ]
+    }
+  },
+  "$defs": {
+    "root": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "path_type",
+        "authorization_status"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path_type": {
+          "enum": [
+            "absolute",
+            "project_relative",
+            "uri",
+            "unknown"
+          ]
+        },
+        "authorization_status": {
+          "enum": [
+            "confirmed",
+            "partial",
+            "not_confirmed",
+            "unknown"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

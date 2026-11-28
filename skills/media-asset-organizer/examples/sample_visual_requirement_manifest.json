@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "demo-project-001",
+  "requirement_id": "VR-S08-001",
+  "target": {
+    "type": "slide",
+    "id": "S08"
+  },
+  "purpose": "Show the three core products as a product matrix.",
+  "visual_role": "product_showcase",
+  "required_entities": [
+    "ENT-PRODUCT-A",
+    "ENT-PRODUCT-B",
+    "ENT-PRODUCT-C"
+  ],
+  "preferred_asset_types": [
+    "photograph",
+    "render"
+  ],
+  "required_content": [
+    "Each required product must be visually identifiable."
+  ],
+  "query_hints": [
+    "Product A",
+    "Product B",
+    "Product C",
+    "product photograph"
+  ],
+  "coverage_rule": {
+    "entity_coverage": "all_required_entities",
+    "minimum_qualified_assets_per_entity": 1
+  },
+  "composition_preference": "three_product_cards",
+  "source_requirements": [
+    "Use only assets in the project Media Library."
+  ],
+  "notes": [
+    "A mentions-only association is not sufficient to claim that an image depicts a product."
+  ]
+}

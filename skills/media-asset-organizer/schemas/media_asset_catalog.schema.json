@@ -1,0 +1,920 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:media-asset-organizer:media-asset-catalog:1.2.0",
+  "title": "Media Asset Catalog v1.2 (export/restore contract)",
+  "description": "Canonical project-level catalog of unique visual assets and controlled business-entity relationships.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "catalog_version",
+    "generated_at",
+    "taxonomy_version",
+    "entities",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    }
+  },
+  "$defs": {
+    "dimensionId": {
+      "type": "string",
+      "pattern": "^D(0[1-9]|1[0-7])$"
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "status",
+        "rationale"
+      ],
+      "properties": {
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 3
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "not_assessed",
+            "blocked"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "integer"
+              },
+              "rationale": {
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_assessed",
+                  "blocked"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sourceOccurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_occurrence_id",
+        "image_file_path",
+        "extraction_method",
+        "first_seen_at",
+        "last_seen_at"
+      ],
+      "properties": {
+        "source_occurrence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_file_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_document_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_document_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_page_number": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "source_page_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extraction_method": {
+          "enum": [
+            "mineru",
+            "pymupdf",
+            "ocr",
+            "native_object_extraction",
+            "page_render_extraction",
+            "other_parser",
+            "direct_image_file",
+            "user_supplied",
+            "unknown"
+          ]
+        },
+        "first_seen_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_seen_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_document_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_document_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1800,
+          "maximum": 2200
+        },
+        "reporting_period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "relatedAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image_id",
+        "relation_type",
+        "rationale"
+      ],
+      "properties": {
+        "image_id": {
+          "type": "string",
+          "pattern": "^IMG-[0-9]{6,}$"
+        },
+        "relation_type": {
+          "enum": [
+            "visually_similar",
+            "version_of",
+            "supersedes",
+            "derived_from",
+            "related_to"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image_id",
+        "asset_status",
+        "image_path",
+        "image_path_type",
+        "file_name",
+        "content_hash",
+        "hash_algorithm",
+        "file_metadata",
+        "description",
+        "classification",
+        "value_assessment",
+        "quality",
+        "source_occurrences",
+        "related_assets",
+        "processing",
+        "entity_links",
+        "intrinsic_qualification"
+      ],
+      "properties": {
+        "image_id": {
+          "type": "string",
+          "pattern": "^IMG-[0-9]{6,}$"
+        },
+        "asset_status": {
+          "enum": [
+            "active",
+            "superseded",
+            "inaccessible",
+            "archived"
+          ]
+        },
+        "image_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_path_type": {
+          "enum": [
+            "absolute",
+            "project_relative",
+            "uri",
+            "unknown"
+          ]
+        },
+        "file_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "hash_algorithm": {
+          "enum": [
+            "sha256",
+            "unavailable"
+          ]
+        },
+        "file_metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "format",
+            "mime_type",
+            "file_size_bytes",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "format": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mime_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "file_size_bytes": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "width": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "height": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "is_animated": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "description": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content_type",
+            "main_subject",
+            "content_description",
+            "observed_content",
+            "interpretation",
+            "key_information",
+            "context_description",
+            "evidence_role"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "content_type": {
+              "enum": [
+                "chart",
+                "diagram",
+                "photograph",
+                "screenshot",
+                "table",
+                "map",
+                "illustration",
+                "logo",
+                "document_page",
+                "composite",
+                "other",
+                "unknown"
+              ]
+            },
+            "main_subject": {
+              "type": "string"
+            },
+            "content_description": {
+              "type": "string"
+            },
+            "observed_content": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "interpretation": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "key_information": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "context_description": {
+              "type": "string"
+            },
+            "evidence_role": {
+              "enum": [
+                "direct_evidence",
+                "explanatory",
+                "illustrative",
+                "management_claim",
+                "third_party_claim",
+                "marketing_material",
+                "decorative",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "classification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "primary_dimension_id",
+            "secondary_dimension_ids",
+            "tags",
+            "rationale",
+            "not_applicable_reason"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "classified",
+                "unclassified",
+                "not_applicable",
+                "blocked"
+              ]
+            },
+            "primary_dimension_id": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/dimensionId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "secondary_dimension_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/dimensionId"
+              }
+            },
+            "tags": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "not_applicable_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "classified"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "primary_dimension_id": {
+                    "$ref": "#/$defs/dimensionId"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "unclassified",
+                      "not_applicable",
+                      "blocked"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "primary_dimension_id": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "not_applicable"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "not_applicable_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "value_assessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "memo",
+            "deck"
+          ],
+          "properties": {
+            "memo": {
+              "$ref": "#/$defs/assessment"
+            },
+            "deck": {
+              "$ref": "#/$defs/assessment"
+            }
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "readability",
+            "visual_quality",
+            "reusability",
+            "limitations"
+          ],
+          "properties": {
+            "readability": {
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "unreadable",
+                "unknown"
+              ]
+            },
+            "visual_quality": {
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "unknown"
+              ]
+            },
+            "reusability": {
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "unknown"
+              ]
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "source_occurrences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sourceOccurrence"
+          }
+        },
+        "related_assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relatedAsset"
+          }
+        },
+        "processing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "vision_analysis_status",
+            "classification_status",
+            "value_assessment_status",
+            "last_inspected_at",
+            "last_processed_at"
+          ],
+          "properties": {
+            "vision_analysis_status": {
+              "enum": [
+                "completed",
+                "vision_analysis_blocked",
+                "unreadable_after_review",
+                "unsupported_format",
+                "corrupt_or_inaccessible",
+                "pending"
+              ]
+            },
+            "classification_status": {
+              "enum": [
+                "completed",
+                "blocked",
+                "pending",
+                "not_applicable"
+              ]
+            },
+            "value_assessment_status": {
+              "enum": [
+                "completed",
+                "partial",
+                "blocked",
+                "pending"
+              ]
+            },
+            "last_inspected_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "last_processed_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          }
+        },
+        "entity_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entityLink"
+          }
+        },
+        "intrinsic_qualification": {
+          "$ref": "#/$defs/intrinsicQualification"
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_id",
+        "entity_type",
+        "canonical_name",
+        "aliases",
+        "status"
+      ],
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "pattern": "^ENT-[A-Z0-9][A-Z0-9_-]*$"
+        },
+        "entity_type": {
+          "enum": [
+            "company",
+            "product",
+            "product_series",
+            "brand",
+            "customer",
+            "award",
+            "qualification_or_certification",
+            "factory_or_site",
+            "equipment",
+            "technology",
+            "application_scenario",
+            "market_segment",
+            "industry",
+            "competitor",
+            "business_model"
+          ]
+        },
+        "canonical_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "archived",
+            "needs_review"
+          ]
+        }
+      }
+    },
+    "entityLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_id",
+        "relationship",
+        "confidence",
+        "link_status",
+        "evidence_basis",
+        "source_occurrence_id"
+      ],
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "pattern": "^ENT-[A-Z0-9][A-Z0-9_-]*$"
+        },
+        "relationship": {
+          "enum": [
+            "depicts",
+            "mentions",
+            "evidences",
+            "compares",
+            "belongs_to"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "link_status": {
+          "enum": [
+            "confirmed",
+            "inferred",
+            "needs_review"
+          ]
+        },
+        "evidence_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_occurrence_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review_result": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        "review_comment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "intrinsicQualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "technical_visual_status",
+        "file_integrity_status",
+        "resolution_assessment",
+        "subject_completeness",
+        "identity_confidence",
+        "provenance_status",
+        "usage_restriction_status",
+        "limitations",
+        "assessed_at"
+      ],
+      "properties": {
+        "technical_visual_status": {
+          "enum": [
+            "usable",
+            "conditional",
+            "unusable",
+            "unassessed"
+          ]
+        },
+        "file_integrity_status": {
+          "enum": [
+            "verified",
+            "missing",
+            "corrupt",
+            "not_checked"
+          ]
+        },
+        "resolution_assessment": {
+          "enum": [
+            "sufficient",
+            "limited",
+            "insufficient",
+            "unknown"
+          ]
+        },
+        "subject_completeness": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        },
+        "identity_confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        },
+        "provenance_status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unresolved",
+            "unknown"
+          ]
+        },
+        "usage_restriction_status": {
+          "enum": [
+            "no_known_restriction",
+            "restriction_recorded",
+            "unknown",
+            "not_assessed"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assessed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

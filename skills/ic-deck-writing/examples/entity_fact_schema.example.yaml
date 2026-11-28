@@ -1,0 +1,50 @@
+# Synthetic example only; not a real person or company.
+natural_persons:
+  - natural_person_id: PERSON-001
+    name: "示例创始人甲"
+    role_or_identity: [founder, actual_controller]
+    nationality:
+      value: "中国"
+      status: disclosed
+      source_evidence_ids: [EV-001]
+    foreign_residency_right:
+      status: not_disclosed
+      country_or_region: null
+      right_type: null
+      source_evidence_ids: []
+    ownership:
+      direct_shareholding: "35%"
+      indirect_shareholding: null
+      aggregate_voting_or_control_rights: null
+      source_evidence_ids: [EV-002]
+    verification_status: source_reported
+    notes: []
+
+corporate_entities:
+  - corporate_entity_id: ENTITY-001
+    registered_name: "示例科技有限公司"
+    registration_jurisdiction: "中国境内（具体登记地待资料确认）"
+    legal_form: "有限责任公司"
+    enterprise_nature:
+      value: to_verify
+      status: to_verify
+      source_evidence_ids: []
+    shareholder_composition:
+      - shareholder_name: "示例创始人甲"
+        shareholder_type: natural_person
+        ownership_percentage: "35%"
+        source_evidence_ids: [EV-002]
+      - shareholder_name: "示例投资机构乙"
+        shareholder_type: domestic_legal_entity
+        ownership_percentage: "65%"
+        source_evidence_ids: [EV-003]
+    control_structure:
+      actual_controller: "示例创始人甲（管理层主张，待股权/控制资料核实）"
+      control_chain: []
+      concert_party_or_agreement_arrangements: []
+      voting_rights: null
+      source_evidence_ids: [EV-001, EV-002]
+    verification_status: to_verify
+    notes:
+      - "自然人国籍未用于推断公司企业性质。"
+      - "公司企业性质在取得足够股东及登记资料前保持待确认。"

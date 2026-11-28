@@ -1,0 +1,137 @@
+{
+  "project_id": "demo-project-001",
+  "entities": [
+    {
+      "entity_id": "ENT-COMPANY-DEMO",
+      "entity_type": "company",
+      "canonical_name": "Synthetic Semiconductor Company",
+      "aliases": [
+        "Demo Semiconductor"
+      ],
+      "description": "Synthetic target-company entity used only in package examples.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-PRODUCT-A",
+      "entity_type": "product",
+      "canonical_name": "Product A",
+      "aliases": [
+        "PA-100",
+        "A-Series Product",
+        "产品A"
+      ],
+      "description": "Synthetic core product.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-PRODUCT-B",
+      "entity_type": "product",
+      "canonical_name": "Product B",
+      "aliases": [
+        "PB-200",
+        "产品B"
+      ],
+      "description": "Synthetic secondary product.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-TECH-INSPECTION",
+      "entity_type": "technology",
+      "canonical_name": "Wafer Inspection Technology",
+      "aliases": [
+        "Wafer Inspection"
+      ],
+      "description": "Synthetic technology entity.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-MARKET-WAFER",
+      "entity_type": "market_segment",
+      "canonical_name": "China Wafer Inspection Equipment Market",
+      "aliases": [
+        "China wafer inspection market",
+        "中国晶圆检测设备市场"
+      ],
+      "description": "Synthetic market segment entity.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-CUSTOMER-ALPHA",
+      "entity_type": "customer",
+      "canonical_name": "Customer Alpha",
+      "aliases": [
+        "Alpha"
+      ],
+      "description": "Synthetic customer entity.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-PRODUCT-C",
+      "entity_type": "product",
+      "canonical_name": "Product C",
+      "aliases": [
+        "PC-300",
+        "产品C"
+      ],
+      "description": "Synthetic third product required by the sample product-matrix task; no linked image asset is present.",
+      "status": "active"
+    }
+  ],
+  "asset_entity_links": [
+    {
+      "image_id": "IMG-000001",
+      "entity_id": "ENT-PRODUCT-A",
+      "relationship": "depicts",
+      "confidence": 0.99,
+      "link_status": "confirmed",
+      "evidence_basis": "Product name and image caption are explicitly associated in the source.",
+      "source_occurrence_id": "OCC-000001"
+    },
+    {
+      "image_id": "IMG-000001",
+      "entity_id": "ENT-COMPANY-DEMO",
+      "relationship": "belongs_to",
+      "confidence": 0.95,
+      "link_status": "confirmed",
+      "evidence_basis": "The source document is the target company's product catalogue.",
+      "source_occurrence_id": "OCC-000001"
+    },
+    {
+      "image_id": "IMG-000002",
+      "entity_id": "ENT-PRODUCT-A",
+      "relationship": "depicts",
+      "confidence": 0.97,
+      "link_status": "confirmed",
+      "evidence_basis": "Figure title identifies Product A.",
+      "source_occurrence_id": "OCC-000002"
+    },
+    {
+      "image_id": "IMG-000002",
+      "entity_id": "ENT-TECH-INSPECTION",
+      "relationship": "evidences",
+      "confidence": 0.88,
+      "link_status": "inferred",
+      "evidence_basis": "The diagram describes the inspection technology used by Product A.",
+      "source_occurrence_id": "OCC-000002"
+    },
+    {
+      "image_id": "IMG-000003",
+      "entity_id": "ENT-PRODUCT-B",
+      "relationship": "mentions",
+      "confidence": 0.93,
+      "link_status": "confirmed",
+      "evidence_basis": "Visible product name in the brochure panel; the depicted product identity is not confirmed.",
+      "source_occurrence_id": "OCC-000003"
+    },
+    {
+      "image_id": "IMG-000004",
+      "entity_id": "ENT-MARKET-WAFER",
+      "relationship": "evidences",
+      "confidence": 0.95,
+      "link_status": "confirmed",
+      "evidence_basis": "Chart title and labels explicitly identify the market segment.",
+      "source_occurrence_id": "OCC-000004"
+    }
+  ],
+  "note": "Synthetic example only. Product C is registered as a required entity but has no linked image asset, illustrating an explicit asset gap."
+}

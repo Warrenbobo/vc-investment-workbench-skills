@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:media-asset-organizer:asset-match-report:1.0.0",
+  "title": "Writing-task Asset Match and Qualification Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "requirement_id",
+    "generated_at",
+    "search_scope",
+    "candidate_count",
+    "matched_assets",
+    "coverage",
+    "overall_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "search_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalog_version",
+        "index_status",
+        "search_methods"
+      ],
+      "properties": {
+        "catalog_version": {
+          "type": "string"
+        },
+        "index_status": {
+          "enum": [
+            "current",
+            "missing",
+            "corrupted",
+            "unsupported"
+          ]
+        },
+        "search_methods": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "structured_sql",
+              "fts5_unicode61",
+              "fts5_trigram",
+              "like_fallback",
+              "entity_lookup"
+            ]
+          }
+        }
+      }
+    },
+    "candidate_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "matched_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "image_id",
+          "entity_id",
+          "qualification",
+          "match_reason",
+          "qualification_rationale"
+        ],
+        "properties": {
+          "image_id": {
+            "type": "string",
+            "pattern": "^IMG-[0-9]{6,}$"
+          },
+          "entity_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^ENT-[A-Z0-9][A-Z0-9_-]*$"
+          },
+          "qualification": {
+            "enum": [
+              "ready",
+              "conditional",
+              "not_suitable",
+              "insufficient_evidence"
+            ]
+          },
+          "match_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qualification_rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technical_visual_status": {
+            "enum": [
+              "usable",
+              "conditional",
+              "unusable",
+              "unassessed"
+            ]
+          },
+          "source_occurrence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_entity_count",
+        "qualified_entity_count",
+        "missing_entities",
+        "insufficient_entities"
+      ],
+      "properties": {
+        "required_entity_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "qualified_entity_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "insufficient_entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "overall_status": {
+      "enum": [
+        "sufficient",
+        "partially_sufficient",
+        "insufficient",
+        "unassessed"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

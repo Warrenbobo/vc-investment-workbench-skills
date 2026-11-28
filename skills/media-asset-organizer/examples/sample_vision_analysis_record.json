@@ -1,0 +1,29 @@
+{
+  "image_id": "IMG-000001",
+  "vision_analysis_status": "completed",
+  "description": {
+    "title": "Manufacturing Process Diagram",
+    "content_type": "diagram",
+    "main_subject": "Semiconductor manufacturing process",
+    "content_description": "A process diagram showing a sequence of semiconductor manufacturing stages. This is synthetic example content.",
+    "observed_content": [
+      "The diagram contains a left-to-right sequence of process blocks.",
+      "Several arrows connect the process stages."
+    ],
+    "interpretation": [
+      "The visual appears intended to explain the order and relationship of manufacturing stages."
+    ],
+    "key_information": [
+      "Process sequence and inter-stage relationships are visible."
+    ],
+    "context_description": "Illustrative source context: a technical business-plan section describing manufacturing capability.",
+    "evidence_role": "explanatory"
+  },
+  "quality": {
+    "readability": "high",
+    "visual_quality": "high",
+    "reusability": "high",
+    "limitations": []
+  },
+  "analysis_note": "Synthetic structured example. This is not raw model reasoning or an internal analysis trace."
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.2.0",
+  "project_id": "demo-project-001",
+  "project_identity": {
+    "display_name": "Synthetic Semiconductor Project",
+    "legal_name": null,
+    "aliases": [
+      "Demo Project"
+    ]
+  },
+  "library_root": "/demo-project/media-library",
+  "source_roots": [
+    {
+      "path": "/demo-project/source/raw",
+      "path_type": "absolute",
+      "authorization_status": "confirmed",
+      "description": "Synthetic original source documents"
+    }
+  ],
+  "parsed_roots": [
+    {
+      "path": "/demo-project/source/parsed",
+      "path_type": "absolute",
+      "authorization_status": "confirmed",
+      "description": "Synthetic parser outputs and extracted images"
+    }
+  ],
+  "storage_policy": "reference_originals_extract_to_library",
+  "catalog_file": "media_asset_catalog.json",
+  "markdown_file": "media_asset_catalog.md",
+  "catalog_version": "1.2.0",
+  "taxonomy_version": "user-supplied-general-vc-taxonomy",
+  "next_image_sequence": 6,
+  "last_scan_at": "2026-11-21T00:00:00Z",
+  "last_successful_update_at": "2026-11-21T00:00:00Z",
+  "last_run_id": "RUN-DEMO-V1.1",
+  "last_run_mode": "initialize",
+  "processing_state": "completed_with_warnings",
+  "resolution_method": "synthetic example workspace manifest",
+  "read_authorization": "confirmed",
+  "write_authorization": "confirmed",
+  "runtime_capabilities": [
+    "recursive_filesystem_discovery",
+    "sha256_hashing",
+    "vision_image_analysis",
+    "sqlite3",
+    "fts5_unicode61",
+    "fts5_trigram"
+  ],
+  "unresolved_ambiguities": [
+    "Usage rights for sample assets have not been independently assessed."
+  ],
+  "index_file": "media_asset_index.sqlite",
+  "index_schema_version": "1.2.0",
+  "index_status": "missing",
+  "catalog_sha256": "be10b97fa3d1abcf710b4d7f70dd8c650dae6768f4e8db76e5a183311a29b315",
+  "index_built_at": null,
+  "indexed_asset_count": null,
+  "indexed_occurrence_count": null,
+  "indexed_entity_count": null,
+  "fts5_status": "not_checked",
+  "navigation_generated_at": null,
+  "created_at": "2026-11-21T00:00:00Z",
+  "updated_at": "2026-11-21T00:00:00Z",
+  "fts5_unicode61_status": "not_checked",
+  "fts5_trigram_status": "not_checked"
+}

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>逻辑表达样式库 — Logical Layout Library</title>
+<style>
+  :root{
+    /* ============ 色彩体系（源自 PDF 矢量/文本层精确取值） ============ */
+    --navy:        #0f274f;   /* 主色·深海军蓝：标题、竖条、表头 */
+    --navy-deep:   #001f5f;   /* 主色·更深：表格表头深色 */
+    --navy-mid:    #1e386b;   /* 主色·中深：分区标题条 */
+    --blue:        #4774ca;   /* 辅色·蓝：卡片、柱条、强调 */
+    --blue-mid:    #2d53a0;   /* 辅色·中蓝 */
+    --blue-dark:   #16426b;
+    --orange:      #e84f25;   /* 强调·橙：高亮条、强调数字 */
+    --orange-2:    #ed822e;
+    --red:         #c00000;   /* 强调·红：封面红弧、半圆描边、警示 */
+    --green:       #75bc42;   /* 正向·绿 */
+    --cyan:        #00afef;   /* 辅助·青 */
+    --ink:         #000000;   /* 正文 */
+    --ink-2:       #404040;   /* 次级正文 */
+    --gray:        #898989;   /* 页码/弱化 */
+    --fill-light:     #f1f1f1;   /* 表格隔行浅灰 */
+    --fill-blue-light:#e9ebf6;   /* 浅蓝灰填充 */
+    --fill-blue-mid:  #cfd5eb;   /* 中浅蓝填充 */
+    --fill-blue-2:    #dae2f5;   /* 浅蓝填充 */
+    --border-gray:    #d9d9d9;   /* 表格边框/表头灰 */
+    --paper:       #ffffff;
+
+    /* ============ 字体体系（源字体 + 系统回退） ============ */
+    --font-title: "Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+    --font-body:  "KaiTi","STKaiti","楷体","FangSong","仿宋",serif;
+    --font-num:   "SimHei","黑体","Arial Black",sans-serif;
+
+    /* ============ 字号层级（源自 PDF span 尺寸，pt） ============ */
+    --fs-metric: 78px;   /* 巨型指标数字（SimHei） */
+    --fs-num-lg: 32px;   /* 大数字/章节号 */
+    --fs-title:  20px;   /* 页标题 */
+    --fs-sub:    18px;   /* 小节标题 */
+    --fs-h3:     15.9px; /* 表头/三级标题 */
+    --fs-body:   14px;   /* 正文 */
+    --fs-cell:   12px;   /* 表格单元格 */
+    --fs-note:   9.9px;  /* 数据来源/脚注 */
+    --fs-page:   9.9px;  /* 页码 */
+
+    /* ============ 版式常量 ============ */
+    --canvas-w: 960px;
+    --canvas-h: 540px;
+    --margin-x: 54px;     /* 页边距（标题左缘） */
+    --title-y: 50px;      /* 标题顶缘 */
+    --logo-box: 169px 47px;  /* Logo 占位盒（右上 749,28 → 917,75） */
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:#eef1f6;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:var(--fs-body);
+    line-height:1.6;
+  }
+
+  /* ============ 文档外壳 ============ */
+  .doc{
+    max-width:1080px;
+    margin:0 auto;
+    padding:48px 28px 120px;
+  }
+  .doc h1{ font-family:var(--font-title); color:var(--navy); font-size:26px; margin:0 0 4px; }
+  .doc .sub{ color:var(--ink-2); font-size:14px; margin:0 0 32px; }
+
+  section.block{ margin:40px 0; }
+  section.block > h2{
+    font-family:var(--font-title); color:var(--navy); font-size:18px;
+    border-left:5px solid var(--orange); padding-left:12px; margin:0 0 18px;
+  }
+
+  /* ============ 元数据 / QA 状态 ============ */
+  .meta{
+    background:#fff; border:1px solid var(--border-gray); border-radius:6px;
+    padding:18px 20px; font-size:13px; color:var(--ink-2);
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px 24px;
+  }
+  .meta b{ color:var(--navy); font-family:var(--font-title); }
+  .qa-badge{ display:inline-block; padding:1px 8px; border-radius:10px; font-size:11px; font-weight:bold; }
+  .qa-pass{ background:#e4f5e4; color:#2e7d32; }
+  .qa-notrun{ background:#fff4e0; color:#b26a00; }
+
+  /* ============ 色板 ============ */
+  .swatches{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .swatch{ background:#fff; border:1px solid var(--border-gray); border-radius:6px; overflow:hidden; }
+  .swatch .chip{ height:52px; }
+  .swatch .label{ padding:6px 10px; font-size:11px; color:var(--ink-2); font-family:var(--font-title); }
+  .swatch .label code{ float:right; color:var(--ink); font-size:11px; }
+
+  .type-scale{ background:#fff; border:1px solid var(--border-gray); border-radius:6px; padding:14px 18px; }
+  .type-scale .row{ display:flex; align-items:baseline; gap:14px; border-bottom:1px dashed #eee; padding:6px 0; }
+  .type-scale .row:last-child{ border-bottom:none; }
+  .type-scale .size{ width:56px; font-family:var(--font-num); color:var(--orange); font-size:12px; flex:none; }
+  .type-scale .sample{ color:var(--navy); }
+
+  /* ============ 幻灯片画布 ============ */
+  .slide-wrap{ margin:26px 0; }
+  .slide-wrap .cap{
+    font-family:var(--font-title); font-size:13px; color:var(--ink-2); margin:0 0 8px;
+  }
+  .slide-wrap .cap .id{ color:var(--orange); font-weight:bold; margin-right:8px; }
+  .slide-wrap .cap .occ{ float:right; color:var(--gray); font-size:11px; }
+  .slide{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:var(--paper);
+    border:1px solid var(--border-gray);
+    box-shadow:0 2px 10px rgba(15,39,79,.08);
+    overflow:hidden;
+  }
+  .slide::after{ /* 页码占位示意（右下） */
+    content:"[PAGE NUMBER]";
+    position:absolute; right:14px; bottom:8px;
+    font-size:var(--fs-page); color:var(--gray); font-family:var(--font-title);
+  }
+  /* 装饰层：统一用 SVG 承载（可随 16:9 画布等比缩放） */
+  .deco{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+
+  /* ---- 共享组件：页眉（标题 + 左竖条 + Logo 占位） ---- */
+  .slide .hdr{
+    position:absolute; top:var(--title-y); left:var(--margin-x); right:var(--margin-x);
+    display:flex; align-items:flex-start; justify-content:space-between;
+  }
+  .slide .hdr .ttl{ font-family:var(--font-title); font-weight:bold; font-size:var(--fs-title); color:var(--navy); line-height:1.3; }
+  .logo-slot{
+    width:169px; height:47px; flex:none;
+    border:1.5px dashed var(--border-gray); border-radius:4px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gray); font-size:12px; font-family:var(--font-title);
+    background:#fafbfc;
+  }
+
+  /* ---- 共享组件：数据来源脚注（左下） ---- */
+  .srcnote{
+    position:absolute; left:var(--margin-x); bottom:10px;
+    font-size:var(--fs-note); color:var(--ink);
+  }
+
+  /* ---- 共享组件：图表框 / 图片占位 ---- */
+  .chartbox{
+    border:1.5px dashed var(--border-gray); background:#fafbfc; border-radius:4px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gray); font-size:12px; font-family:var(--font-title);
+  }
+  .imgph{ background:#eef1f6; }
+
+  /* ---- 共享组件：表格 ---- */
+  table.data{ width:100%; border-collapse:collapse; font-size:var(--fs-cell); }
+  table.data thead th{
+    background:var(--navy-deep); color:#fff; font-family:var(--font-title); font-weight:bold;
+    padding:7px 10px; text-align:center; border:1px solid var(--navy-deep);
+  }
+  table.data tbody td{
+    border:1px solid var(--border-gray); padding:6px 10px; text-align:center; color:var(--ink);
+  }
+  table.data tbody tr:nth-child(even) td{ background:var(--fill-light); }
+  table.data tbody tr:nth-child(odd) td{ background:#fff; }
+
+  /* ---- 卡片 ---- */
+  .cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card{ border-radius:6px; overflow:hidden; border:1px solid var(--border-gray); }
+  .card .head{ height:10px; }
+  .card .body{ padding:14px 16px; font-size:var(--fs-cell); color:var(--ink); min-height:120px; }
+
+  /* ============ 具体 archetype 布局 ============ */
+  /* VD-001 封面：深蓝上部 + 红弧分界 + 白色下部 */
+  .cover-title{ position:absolute; left:0; right:0; top:120px; text-align:center; color:#fff; }
+  .cover-title .main{ font-family:var(--font-title); font-weight:bold; font-size:38px; }
+  .cover-title .sub-line{ font-family:var(--font-title); font-size:24px; margin-top:12px; letter-spacing:2px; }
+  .cover-foot{ position:absolute; left:0; right:0; bottom:34px; text-align:center; color:var(--navy); }
+  .cover-foot .kicker{ font-size:var(--fs-body); }
+  .cover-foot .date{ font-size:var(--fs-body); margin-top:6px; }
+
+  /* VD-002 章节隔页/目录页：左半圆("目录"/CONTENTS) + 右章节列表(当前高亮) */
+  .div-body{ position:absolute; left:40%; right:6%; top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; }
+  .div-body .chapter{ font-family:var(--font-title); font-size:28px; color:#bfbfbf; line-height:1.35; padding:7px 0; }
+  .div-body .chapter.active{ color:var(--navy); font-weight:bold; }
+
+  /* VD-005 双区（左叙事 + 右图表） */
+  .split{ position:absolute; top:96px; left:var(--margin-x); right:var(--margin-x); bottom:26px; display:grid; grid-template-columns:44% 54%; gap:2%; }
+  .split .narr{ font-size:var(--fs-body); }
+  .split .narr h4{ font-family:var(--font-title); font-size:var(--fs-h3); color:var(--navy); margin:0 0 8px; }
+  .split .narr ul{ margin:0; padding-left:0; list-style:none; }
+  .split .narr li{ position:relative; padding-left:16px; margin:6px 0; }
+  .split .narr li::before{ content:""; position:absolute; left:0; top:8px; width:7px; height:7px; background:var(--blue); border-radius:50%; }
+  .split .exhibit{ display:flex; flex-direction:column; gap:10px; }
+
+  .callout{
+    border-left:4px solid var(--orange); background:var(--fill-blue-light);
+    padding:10px 14px; font-size:var(--fs-cell); color:var(--navy);
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <h1>逻辑表达样式库</h1>
+  <p class="sub">Logical Layout Library · 跨 visual template 共享的逻辑表达范式参考 · 可追加</p>
+
+  <!-- ===================== 逻辑布局原型 ===================== -->
+  <section class="block">
+    <h2>逻辑布局原型（Logical Layout Archetypes）</h2>
+    <p style="font-size:13px;color:var(--ink-2);">表达逻辑关系的页面骨架，对应「并列 / 主从 / 演绎」三类内容关系（见 narrative_and_layout）。凡两块内容并置，先判关系再选原型。</p>
+    <div class="callout" style="margin-top:12px;font-size:13px;line-height:1.75;">
+      <b>意义与价值：</b>逻辑布局原型沉淀了咨询 / 投行 / VC 的高频表达范式（金字塔、漏斗、2×2、瀑布、议题树等），把抽象的内容关系转成可套用的页面骨架，帮助下游<b>由「关系」定「布局」</b>，而非从零画图。
+      <br><b>使用定位（重要）：</b>这些原型是<b>可参考的页面骨架，而非必须使用的组件</b>——① 仅当 IC deck 规划展示的内容与某原型的逻辑关系 <b>match</b> 时才使用，不 match 就不套用；② 原型<b>并非必须占满整个页面</b>，可调整层级数量、尺寸缩放，放在页面的<b>局部</b>；③ 先有「要表达的内容关系」再选「匹配的原型」，不反过来为用原型而硬塞内容；④ 配色也<b>可以调整</b>——原型中的配色仅是示意，按本模板「配色语义」替换为项目实际配色即可。
+    </div>
+
+    <!-- VL-001 金字塔：主从 / 层级 -->
+    <section class="slide-wrap" id="VL-001" data-archetype-id="VL-001">
+      <p class="cap"><span class="id">VL-001</span>金字塔布局（主从 / 层级：核心结论在上，论据与证据逐层在下）</p>
+      <div class="slide" data-archetype="VL-001" data-variant="pyramid">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="250,80 188,198 312,198" fill="#0f274f"/>
+          <polygon points="185,204 315,204 375,316 125,316" fill="#4774ca"/>
+          <polygon points="122,322 378,322 440,440 60,440" fill="#cfd5eb"/>
+          <text x="250" y="152" fill="#ffffff" font-family="Microsoft YaHei" font-weight="bold" font-size="18" text-anchor="middle">核心结论</text>
+          <text x="250" y="268" fill="#ffffff" font-family="Microsoft YaHei" font-size="17" text-anchor="middle">支撑论据</text>
+          <text x="250" y="390" fill="#0f274f" font-family="Microsoft YaHei" font-size="16" text-anchor="middle">证据 / 数据</text>
+          <path d="M 312 150 Q 405 118 500 132" fill="none" stroke="#0f274f" stroke-width="2"/>
+          <path d="M 375 268 Q 440 240 500 258" fill="none" stroke="#4774ca" stroke-width="2"/>
+          <path d="M 440 390 Q 470 364 500 378" fill="none" stroke="#0f274f" stroke-width="2"/>
+          <circle cx="500" cy="132" r="3.5" fill="#0f274f"/>
+          <circle cx="500" cy="258" r="3.5" fill="#4774ca"/>
+          <circle cx="500" cy="378" r="3.5" fill="#0f274f"/>
+          <text x="514" y="136" fill="#0f274f" font-family="Microsoft YaHei" font-weight="bold" font-size="16" text-anchor="start">核心结论：一句话投资论点 / 主结论</text>
+          <text x="514" y="262" fill="#404040" font-family="Microsoft YaHei" font-size="15" text-anchor="start">支撑论据：2–3 个独立论据</text>
+          <text x="514" y="382" fill="#404040" font-family="Microsoft YaHei" font-size="15" text-anchor="start">证据 / 数据：量化数据与证据</text>
+        </svg>
+        <div style="position:absolute;right:20px;bottom:16px;font-size:11px;color:var(--gray);font-family:var(--font-title);">用途：市场空间→细分→标的位置 · 技术路线分层 · 结论→论据→证据</div>
+      </div>
+    </section>
+
+    <!-- VL-002 递进图：演绎 / 因果 -->
+    <section class="slide-wrap" id="VL-002" data-archetype-id="VL-002">
+      <p class="cap"><span class="id">VL-002</span>递进图布局（演绎 / 因果：A → B → C → 结论，环环相扣）</p>
+      <div class="slide" data-archetype="VL-002" data-variant="flow">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <defs><marker id="arrowV2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#898989"/></marker></defs>
+          <rect x="70" y="226" width="190" height="86" rx="8" fill="#0f274f"/>
+          <rect x="375" y="226" width="190" height="86" rx="8" fill="#4774ca"/>
+          <rect x="680" y="226" width="190" height="86" rx="8" fill="#e84f25"/>
+          <path d="M260,269 L375,269" stroke="#898989" stroke-width="3" marker-end="url(#arrowV2)"/>
+          <path d="M565,269 L680,269" stroke="#898989" stroke-width="3" marker-end="url(#arrowV2)"/>
+          <text x="165" y="263" fill="#ffffff" font-family="Microsoft YaHei" font-size="20" text-anchor="middle">前提 / 驱动</text>
+          <text x="165" y="288" fill="#ffffff" font-family="Microsoft YaHei" font-size="14" text-anchor="middle">[A]</text>
+          <text x="470" y="263" fill="#ffffff" font-family="Microsoft YaHei" font-size="20" text-anchor="middle">推导 / 演绎</text>
+          <text x="470" y="288" fill="#ffffff" font-family="Microsoft YaHei" font-size="14" text-anchor="middle">[B]</text>
+          <text x="775" y="263" fill="#ffffff" font-family="Microsoft YaHei" font-size="20" text-anchor="middle">结论</text>
+          <text x="775" y="288" fill="#ffffff" font-family="Microsoft YaHei" font-size="14" text-anchor="middle">[C]</text>
+        </svg>
+        <div style="position:absolute;right:20px;bottom:16px;font-size:11px;color:var(--gray);font-family:var(--font-title);">用途：需求驱动→标的位置→投资含义 · 因果链推导</div>
+      </div>
+    </section>
+
+    <!-- VL-003 对比图：并列 / 对照 -->
+    <section class="slide-wrap" id="VL-003" data-archetype-id="VL-003">
+      <p class="cap"><span class="id">VL-003</span>对比图布局（并列 / 对照：同维度左右对照，中间 VS 分界）</p>
+      <div class="slide" data-archetype="VL-003" data-variant="compare">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true"><rect x="40" y="0" width="2" height="81" fill="#0f274f"/></svg>
+        <div class="hdr"><div class="ttl">[SLIDE TITLE]</div><div class="logo-slot">[LOGO]</div></div>
+        <div style="position:absolute;top:104px;left:54px;right:54px;bottom:30px;display:grid;grid-template-columns:1fr 56px 1fr;gap:0;">
+          <div style="background:var(--fill-blue-light);border-radius:8px 0 0 8px;padding:18px 22px;border-top:4px solid var(--blue);">
+            <div style="font-family:var(--font-title);font-size:16px;color:var(--navy);font-weight:bold;margin-bottom:10px;">[A 侧 · 基本盘]</div>
+            <div style="font-size:12px;line-height:1.7;">[A 侧要点 / 数据]<br>[A 侧要点 / 数据]<br>[A 侧要点 / 数据]</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:var(--font-num);font-size:24px;color:var(--orange);font-weight:bold;">VS</span>
+          </div>
+          <div style="background:var(--fill-blue-light);border-radius:0 8px 8px 0;padding:18px 22px;border-top:4px solid var(--orange);">
+            <div style="font-family:var(--font-title);font-size:16px;color:var(--orange);font-weight:bold;margin-bottom:10px;">[B 侧 · 增量盘]</div>
+            <div style="font-size:12px;line-height:1.7;">[B 侧要点 / 数据]<br>[B 侧要点 / 数据]<br>[B 侧要点 / 数据]</div>
+          </div>
+        </div>
+        <div class="srcnote">[SOURCE NOTE]</div>
+      </div>
+    </section>
+
+    <!-- VL-004 漏斗：递减 / 转化 -->
+    <section class="slide-wrap" id="VL-004" data-archetype-id="VL-004">
+      <p class="cap"><span class="id">VL-004</span>漏斗图布局（递减 / 转化：从总量逐层收窄到标的可得份额）</p>
+      <div class="slide" data-archetype="VL-004" data-variant="funnel">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="fBody1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0a1e3f"/><stop offset="28%" stop-color="#1e386b"/><stop offset="55%" stop-color="#16426b"/><stop offset="88%" stop-color="#0a1e3f"/><stop offset="100%" stop-color="#0a1e3f"/>
+            </linearGradient>
+            <linearGradient id="fBody2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2a4a8a"/><stop offset="28%" stop-color="#4774ca"/><stop offset="55%" stop-color="#3a5fb0"/><stop offset="88%" stop-color="#2a4a8a"/><stop offset="100%" stop-color="#2a4a8a"/>
+            </linearGradient>
+            <linearGradient id="fBody3" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1e386b"/><stop offset="28%" stop-color="#2d53a0"/><stop offset="55%" stop-color="#2a4a8a"/><stop offset="88%" stop-color="#1e386b"/><stop offset="100%" stop-color="#1e386b"/>
+            </linearGradient>
+            <linearGradient id="fBodyO" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c43f1e"/><stop offset="28%" stop-color="#f08a5c"/><stop offset="55%" stop-color="#e84f25"/><stop offset="88%" stop-color="#a3331a"/><stop offset="100%" stop-color="#c43f1e"/>
+            </linearGradient>
+            <linearGradient id="fRim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4774ca"/><stop offset="35%" stop-color="#e8eefb"/><stop offset="75%" stop-color="#a8bce8"/><stop offset="100%" stop-color="#2a4a8a"/>
+            </linearGradient>
+            <linearGradient id="fInner" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#16426b"/><stop offset="45%" stop-color="#0a1e3f"/><stop offset="80%" stop-color="#2a4a8a"/><stop offset="100%" stop-color="#4774ca"/>
+            </linearGradient>
+          </defs>
+          <path d="M 295 85 L 665 85 L 620 165 L 340 165 Z" fill="url(#fBody1)"/>
+          <ellipse cx="480" cy="85" rx="185" ry="24" fill="url(#fRim)"/>
+          <ellipse cx="480" cy="85" rx="172" ry="20" fill="url(#fInner)"/>
+          <path d="M 340 165 L 620 165 L 575 240 L 385 240 Z" fill="url(#fBody2)"/>
+          <ellipse cx="480" cy="165" rx="140" ry="22" fill="url(#fRim)"/>
+          <ellipse cx="480" cy="165" rx="128" ry="18" fill="url(#fInner)"/>
+          <path d="M 385 240 L 575 240 L 535 315 L 425 315 Z" fill="url(#fBody3)"/>
+          <ellipse cx="480" cy="240" rx="95" ry="20" fill="url(#fRim)"/>
+          <ellipse cx="480" cy="240" rx="84" ry="16" fill="url(#fInner)"/>
+          <path d="M 425 315 L 535 315 L 505 390 L 455 390 Z" fill="url(#fBodyO)"/>
+          <ellipse cx="480" cy="315" rx="55" ry="18" fill="url(#fRim)"/>
+          <ellipse cx="480" cy="315" rx="45" ry="14" fill="url(#fInner)"/>
+          <text x="480" y="136" fill="#ffffff" font-family="Microsoft YaHei" font-size="18" text-anchor="middle">总市场 TAM</text>
+          <text x="480" y="212" fill="#ffffff" font-family="Microsoft YaHei" font-size="17" text-anchor="middle">可服务市场 SAM</text>
+          <text x="480" y="286" fill="#ffffff" font-family="Microsoft YaHei" font-size="16" text-anchor="middle">目标市场 SOM</text>
+          <text x="480" y="362" fill="#ffffff" font-family="Microsoft YaHei" font-size="15" text-anchor="middle">标的可得份额</text>
+        </svg>
+        <div style="position:absolute;right:20px;bottom:16px;font-size:11px;color:var(--gray);font-family:var(--font-title);">用途：市场分层 TAM→SAM→SOM · 销售漏斗 · 递减转化</div>
+      </div>
+    </section>
+
+    <!-- VL-005 2x2 矩阵：双维度定位 -->
+    <section class="slide-wrap" id="VL-005" data-archetype-id="VL-005">
+      <p class="cap"><span class="id">VL-005</span>2×2 矩阵布局（双维度交叉定位：四象限）</p>
+      <div class="slide" data-archetype="VL-005" data-variant="matrix">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="220" y="130" width="540" height="300" fill="none" stroke="#0f274f" stroke-width="2"/>
+          <line x1="490" y1="130" x2="490" y2="430" stroke="#0f274f" stroke-width="2"/>
+          <line x1="220" y1="280" x2="760" y2="280" stroke="#0f274f" stroke-width="2"/>
+          <text x="355" y="240" fill="#0f274f" font-family="Microsoft YaHei" font-size="18" text-anchor="middle">[高 · 低]</text>
+          <text x="625" y="240" fill="#0f274f" font-family="Microsoft YaHei" font-size="18" text-anchor="middle">[高 · 高]（优先）</text>
+          <text x="355" y="340" fill="#0f274f" font-family="Microsoft YaHei" font-size="18" text-anchor="middle">[低 · 低]</text>
+          <text x="625" y="340" fill="#0f274f" font-family="Microsoft YaHei" font-size="18" text-anchor="middle">[低 · 高]</text>
+          <text x="490" y="120" fill="#0f274f" font-family="Microsoft YaHei" font-size="15" text-anchor="middle">[维度 A（横轴）]</text>
+          <text x="490" y="455" fill="#0f274f" font-family="Microsoft YaHei" font-size="15" text-anchor="middle">[维度 B（纵轴）]</text>
+        </svg>
+        <div style="position:absolute;right:20px;bottom:16px;font-size:11px;color:var(--gray);font-family:var(--font-title);">用途：市场吸引力 × 竞争力 · 风险 × 收益 · 竞对定位</div>
+      </div>
+    </section>
+
+    <!-- VL-006 瀑布：变化归因 / 价值桥 -->
+    <section class="slide-wrap" id="VL-006" data-archetype-id="VL-006">
+      <p class="cap"><span class="id">VL-006</span>瀑布图布局（变化归因 / 价值桥：起始 → 正负变化 → 结束）</p>
+      <div class="slide" data-archetype="VL-006" data-variant="waterfall">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="120" y="300" width="110" height="150" fill="#0f274f"/>
+          <rect x="290" y="240" width="110" height="210" fill="#75bc42"/>
+          <rect x="460" y="330" width="110" height="120" fill="#e84f25"/>
+          <rect x="630" y="260" width="110" height="190" fill="#75bc42"/>
+          <rect x="800" y="280" width="110" height="170" fill="#0f274f"/>
+          <line x1="230" y1="300" x2="290" y2="240" stroke="#898989" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="400" y1="240" x2="460" y2="330" stroke="#898989" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="570" y1="330" x2="630" y2="260" stroke="#898989" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="740" y1="260" x2="800" y2="280" stroke="#898989" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="175" y="285" fill="#ffffff" font-family="Microsoft YaHei" font-size="16" text-anchor="middle">起始值</text>
+          <text x="345" y="225" fill="#1d6f42" font-family="Microsoft YaHei" font-size="15" text-anchor="middle">+ 变化 1</text>
+          <text x="515" y="315" fill="#c00000" font-family="Microsoft YaHei" font-size="15" text-anchor="middle">− 变化 2</text>
+          <text x="685" y="245" fill="#1d6f42" font-family="Microsoft YaHei" font-size="15" text-anchor="middle">+ 变化 3</text>
+          <text x="855" y="265" fill="#ffffff" font-family="Microsoft YaHei" font-size="16" text-anchor="middle">结束值</text>
+        </svg>
+        <div style="position:absolute;right:20px;bottom:16px;font-size:11px;color:var(--gray);font-family:var(--font-title);">用途：毛利率桥 · 收入/估值桥 · 净利变化归因</div>
+      </div>
+    </section>
+
+    <!-- VL-007 议题树：MECE 分解 -->
+    <section class="slide-wrap" id="VL-007" data-archetype-id="VL-007">
+      <p class="cap"><span class="id">VL-007</span>议题树布局（MECE 分解：根问题 → 一级 → 二级，不重不漏）</p>
+      <div class="slide" data-archetype="VL-007" data-variant="issue-tree">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="380" y="70" width="200" height="60" rx="6" fill="#0f274f"/>
+          <rect x="90" y="200" width="230" height="56" rx="6" fill="#4774ca"/>
+          <rect x="365" y="200" width="230" height="56" rx="6" fill="#4774ca"/>
+          <rect x="640" y="200" width="230" height="56" rx="6" fill="#4774ca"/>
+          <rect x="90" y="340" width="100" height="48" rx="4" fill="#cfd5eb"/>
+          <rect x="220" y="340" width="100" height="48" rx="4" fill="#cfd5eb"/>
+          <rect x="365" y="340" width="100" height="48" rx="4" fill="#cfd5eb"/>
+          <rect x="495" y="340" width="100" height="48" rx="4" fill="#cfd5eb"/>
+          <rect x="640" y="340" width="100" height="48" rx="4" fill="#cfd5eb"/>
+          <rect x="770" y="340" width="100" height="48" rx="4" fill="#cfd5eb"/>
+          <line x1="480" y1="130" x2="205" y2="200" stroke="#898989" stroke-width="2"/>
+          <line x1="480" y1="130" x2="480" y2="200" stroke="#898989" stroke-width="2"/>
+          <line x1="480" y1="130" x2="755" y2="200" stroke="#898989" stroke-width="2"/>
+          <line x1="205" y1="256" x2="140" y2="340" stroke="#898989" stroke-width="2"/>
+          <line x1="205" y1="256" x2="270" y2="340" stroke="#898989" stroke-width="2"/>
+          <line x1="480" y1="256" x2="415" y2="340" stroke="#898989" stroke-width="2"/>
+          <line x1="480" y1="256" x2="545" y2="340" stroke="#898989" stroke-width="2"/>
+          <line x1="755" y1="256" x2="690" y2="340" stroke="#898989" stroke-width="2"/>
+          <line x1="755" y1="256" x2="820" y2="340" stroke="#898989" stroke-width="2"/>
+          <text x="480" y="106" fill="#ffffff" font-family="Microsoft YaHei" font-size="20" text-anchor="middle">根问题</text>
+          <text x="205" y="234" fill="#ffffff" font-family="Microsoft YaHei" font-size="17" text-anchor="middle">维度 1</text>
+          <text x="480" y="234" fill="#ffffff" font-family="Microsoft YaHei" font-size="17" text-anchor="middle">维度 2</text>
+          <text x="755" y="234" fill="#ffffff" font-family="Microsoft YaHei" font-size="17" text-anchor="middle">维度 3</text>
+        </svg>
+        <div style="position:absolute;right:20px;bottom:16px;font-size:11px;color:var(--gray);font-family:var(--font-title);">用途：问题分解（MECE）· 风险归因 · 增长驱动拆解</div>
+      </div>
+    </section>
+  </section>
+
+
+
+</div>
+</body>
+</html>

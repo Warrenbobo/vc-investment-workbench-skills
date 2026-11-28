@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:media-asset-organizer:vision-analysis-record:1.0.0",
+  "title": "Structured Vision Analysis Record",
+  "description": "Persistable structured visual-analysis result; excludes raw reasoning traces.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "image_id",
+    "vision_analysis_status",
+    "description",
+    "quality"
+  ],
+  "properties": {
+    "image_id": {
+      "type": "string",
+      "pattern": "^IMG-[0-9]{6,}$"
+    },
+    "vision_analysis_status": {
+      "const": "completed"
+    },
+    "description": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "content_type",
+        "main_subject",
+        "content_description",
+        "observed_content",
+        "interpretation",
+        "key_information",
+        "context_description",
+        "evidence_role"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "content_type": {
+          "enum": [
+            "chart",
+            "diagram",
+            "photograph",
+            "screenshot",
+            "table",
+            "map",
+            "illustration",
+            "logo",
+            "document_page",
+            "composite",
+            "other",
+            "unknown"
+          ]
+        },
+        "main_subject": {
+          "type": "string"
+        },
+        "content_description": {
+          "type": "string"
+        },
+        "observed_content": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interpretation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "key_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "context_description": {
+          "type": "string"
+        },
+        "evidence_role": {
+          "enum": [
+            "direct_evidence",
+            "explanatory",
+            "illustrative",
+            "management_claim",
+            "third_party_claim",
+            "marketing_material",
+            "decorative",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "readability",
+        "visual_quality",
+        "reusability",
+        "limitations"
+      ],
+      "properties": {
+        "readability": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unreadable",
+            "unknown"
+          ]
+        },
+        "visual_quality": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        },
+        "reusability": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "analysis_note": {
+      "type": "string"
+    }
+  }
+}

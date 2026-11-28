@@ -1,0 +1,47 @@
+{
+  "query": "core product photos",
+  "entity_filters": [
+    "ENT-PRODUCT-A",
+    "ENT-PRODUCT-B"
+  ],
+  "search_methods": [
+    "entity_lookup",
+    "structured_sql",
+    "fts5_trigram"
+  ],
+  "total_matches": 2,
+  "results": [
+    {
+      "image_id": "IMG-000001",
+      "title": "Product A — Front View",
+      "entity_id": "ENT-PRODUCT-A",
+      "relationship": "depicts",
+      "content_type": "photograph",
+      "primary_dimension_id": "D04",
+      "technical_visual_status": "usable",
+      "memo_value": 2,
+      "deck_value": 3,
+      "source": "Product_Catalogue.pdf, p.12",
+      "match_reason": "Confirmed product depiction and suitable intrinsic visual quality."
+    },
+    {
+      "image_id": "IMG-000003",
+      "title": "Product B — Brochure Screenshot",
+      "entity_id": "ENT-PRODUCT-B",
+      "relationship": "mentions",
+      "content_type": "screenshot",
+      "primary_dimension_id": "D04",
+      "technical_visual_status": "conditional",
+      "memo_value": 1,
+      "deck_value": 1,
+      "source": "Company_Presentation.pdf, p.22",
+      "match_reason": "Product B is mentioned, but the image does not establish a clear standalone depiction."
+    }
+  ],
+  "pagination": {
+    "limit": 20,
+    "offset": 0,
+    "has_more": false
+  },
+  "index_status": "current"
+}

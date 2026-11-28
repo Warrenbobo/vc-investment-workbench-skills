@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "demo-project-001",
+  "writing_task_id": "IC-DECK-DEMO-001",
+  "target": {
+    "type": "slide",
+    "id": "S08"
+  },
+  "layout": "three_product_cards",
+  "placements": [
+    {
+      "placement_id": "S08-P01",
+      "image_id": "IMG-000001",
+      "entity_id": "ENT-PRODUCT-A",
+      "role": "primary_product_photo",
+      "fit": "contain",
+      "crop": null,
+      "caption": "Product A",
+      "source_occurrence_id": "OCC-000001",
+      "derivative_path": null,
+      "status": "ready"
+    },
+    {
+      "placement_id": "S08-P02",
+      "image_id": "IMG-000003",
+      "entity_id": "ENT-PRODUCT-B",
+      "role": "primary_product_photo",
+      "fit": "contain",
+      "crop": null,
+      "caption": "Product B — asset not qualified as a standalone photo",
+      "source_occurrence_id": "OCC-000003",
+      "derivative_path": null,
+      "status": "conditional"
+    },
+    {
+      "placement_id": "S08-P03",
+      "image_id": null,
+      "entity_id": "ENT-PRODUCT-C",
+      "role": "primary_product_photo",
+      "fit": "not_applicable",
+      "crop": null,
+      "caption": "Asset gap — user input required",
+      "source_occurrence_id": null,
+      "derivative_path": null,
+      "status": "asset_gap"
+    }
+  ],
+  "notes": [
+    "The placement manifest records a gap instead of substituting an unrelated image."
+  ]
+}

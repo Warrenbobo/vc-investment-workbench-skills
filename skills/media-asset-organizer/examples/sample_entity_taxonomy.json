@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "entity_types": [
+    "company",
+    "product",
+    "product_series",
+    "brand",
+    "customer",
+    "award",
+    "qualification_or_certification",
+    "factory_or_site",
+    "equipment",
+    "technology",
+    "application_scenario",
+    "market_segment",
+    "industry",
+    "competitor",
+    "business_model"
+  ],
+  "relationships": [
+    "depicts",
+    "mentions",
+    "evidences",
+    "compares",
+    "belongs_to"
+  ]
+}

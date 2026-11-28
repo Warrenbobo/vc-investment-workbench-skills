@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visual-design-template-extraction/visual-model.schema.json",
+  "title": "Normalized Visual Design Model",
+  "type": "object",
+  "required": ["source", "canvas", "design_tokens", "slides", "archetype_candidates", "decorative_candidates", "asset_registry", "limitations"],
+  "properties": {
+    "source": {
+      "type": "object",
+      "required": ["source_id", "format", "slide_count"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "format": {"enum": ["pptx", "pdf"]},
+        "slide_count": {"type": "integer", "minimum": 0},
+        "render_ground_truth": {"enum": ["available", "partial", "unavailable"]},
+        "source_version_group": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height", "aspect_ratio"],
+      "properties": {
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "height": {"type": "number", "exclusiveMinimum": 0},
+        "aspect_ratio": {"type": "string"},
+        "source_dimensions": {"type": "object"},
+        "coordinate_mapping": {"type": "object"},
+        "ratio_preserved": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "design_tokens": {
+      "type": "object",
+      "properties": {
+        "colors": {"type": "array", "items": {"$ref": "#/$defs/token"}},
+        "typography": {"type": "array", "items": {"$ref": "#/$defs/token"}},
+        "spacing": {"type": "array", "items": {"$ref": "#/$defs/token"}},
+        "grid": {"type": "array", "items": {"$ref": "#/$defs/token"}},
+        "effects": {"type": "array", "items": {"$ref": "#/$defs/token"}},
+        "components": {"type": "array", "items": {"$ref": "#/$defs/token"}}
+      },
+      "additionalProperties": true
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slide_ref", "regions", "elements", "assets"],
+        "properties": {
+          "slide_ref": {"type": "string"},
+          "dimensions": {"type": "object"},
+          "regions": {"type": "array", "items": {"$ref": "#/$defs/region"}},
+          "elements": {"type": "array", "items": {"$ref": "#/$defs/element"}},
+          "assets": {"type": "array", "items": {"type": "string"}},
+          "inherited_layout_ref": {"type": ["string", "null"]},
+          "inherited_master_ref": {"type": ["string", "null"]},
+          "z_order": {"type": "array", "items": {"type": "string"}},
+          "hidden": {"type": "boolean"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "archetype_candidates": {"type": "array", "items": {"$ref": "#/$defs/archetype"}},
+    "decorative_candidates": {"type": "array", "items": {"$ref": "#/$defs/decoration"}},
+    "asset_registry": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+    "provenance": {"type": "array", "items": {"type": "object"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "bbox": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Normalized [x, y, width, height] coordinates in the range 0..1."
+    },
+    "token": {
+      "type": "object",
+      "required": ["token_id", "category", "name", "scope", "origin_status"],
+      "properties": {
+        "token_id": {"type": "string"},
+        "category": {"type": "string"},
+        "name": {"type": "string"},
+        "value": {},
+        "scope": {"enum": ["global", "archetype_specific", "component_specific", "slide_specific", "uncertain"]},
+        "origin_status": {"enum": ["observed", "inferred", "uncertain"]},
+        "evidence": {"type": "object"},
+        "confidence": {"enum": ["high", "medium", "low"]}
+      },
+      "additionalProperties": true
+    },
+    "region": {
+      "type": "object",
+      "required": ["region_id", "role", "bbox"],
+      "properties": {
+        "region_id": {"type": "string"},
+        "role": {"type": "string"},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "reading_order": {"type": ["integer", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "element": {
+      "type": "object",
+      "required": ["element_id", "element_type"],
+      "properties": {
+        "element_id": {"type": "string"},
+        "element_type": {"type": "string"},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "z_index": {"type": ["integer", "null"]},
+        "style": {"type": "object"},
+        "asset_ref": {"type": ["string", "null"]},
+        "source_ref": {"type": ["string", "null"]},
+        "confidence": {"enum": ["observed", "inferred", "uncertain"]}
+      },
+      "additionalProperties": true
+    },
+    "archetype": {
+      "type": "object",
+      "required": ["archetype_id", "name", "occurrence_count", "source_slide_refs", "composition", "hierarchy"],
+      "properties": {
+        "archetype_id": {"type": "string", "pattern": "^VD-[0-9]{3,}$"},
+        "name": {"type": "string"},
+        "occurrence_count": {"type": "integer", "minimum": 2},
+        "source_slide_refs": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+        "composition": {"type": "object"},
+        "hierarchy": {"type": "array", "items": {"type": "string"}},
+        "components": {"type": "array", "items": {"type": "string"}},
+        "decorative_tokens": {"type": "array", "items": {"type": "string"}},
+        "variants": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": true
+    },
+    "decoration": {
+      "type": "object",
+      "required": ["decoration_id", "type", "occurrence_count", "source_slide_refs"],
+      "properties": {
+        "decoration_id": {"type": "string", "pattern": "^DEC-[0-9]{3,}$"},
+        "type": {"type": "string"},
+        "occurrence_count": {"type": "integer", "minimum": 2},
+        "source_slide_refs": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+        "asset_path": {"type": ["string", "null"]},
+        "reconstruction_method": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "asset": {
+      "type": "object",
+      "required": ["asset_id", "path", "class"],
+      "properties": {
+        "asset_id": {"type": "string"},
+        "path": {"type": "string"},
+        "class": {"enum": ["background", "decoration", "component", "content", "logo_candidate", "user_logo", "orphan"]},
+        "source_refs": {"type": "array", "items": {"type": "string"}},
+        "included_in_neutral_base": {"type": "boolean"},
+        "permission_status": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

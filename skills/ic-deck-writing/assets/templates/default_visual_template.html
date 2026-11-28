@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IC Deck 视觉模板 — Visual Template（来源风格参考）</title>
+<style>
+  :root{
+    /* ============ 色彩体系（源自 PDF 矢量/文本层精确取值） ============ */
+    --navy:        #0f274f;   /* 主色·深海军蓝：标题、竖条、表头 */
+    --navy-deep:   #001f5f;   /* 主色·更深：表格表头深色 */
+    --navy-mid:    #1e386b;   /* 主色·中深：分区标题条 */
+    --blue:        #4774ca;   /* 辅色·蓝：卡片、柱条、强调 */
+    --blue-mid:    #2d53a0;   /* 辅色·中蓝 */
+    --blue-dark:   #16426b;
+    --orange:      #e84f25;   /* 强调·橙：高亮条、强调数字 */
+    --orange-2:    #ed822e;
+    --red:         #c00000;   /* 强调·红：封面红弧、半圆描边、警示 */
+    --green:       #75bc42;   /* 正向·绿 */
+    --cyan:        #00afef;   /* 辅助·青 */
+    --ink:         #000000;   /* 正文 */
+    --ink-2:       #404040;   /* 次级正文 */
+    --gray:        #898989;   /* 页码/弱化 */
+    --fill-light:     #f1f1f1;   /* 表格隔行浅灰 */
+    --fill-blue-light:#e9ebf6;   /* 浅蓝灰填充 */
+    --fill-blue-mid:  #cfd5eb;   /* 中浅蓝填充 */
+    --fill-blue-2:    #dae2f5;   /* 浅蓝填充 */
+    --border-gray:    #d9d9d9;   /* 表格边框/表头灰 */
+    --paper:       #ffffff;
+
+    /* ============ 字体体系（源字体 + 系统回退） ============ */
+    --font-title: "Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+    --font-body:  "KaiTi","STKaiti","楷体","FangSong","仿宋",serif;
+    --font-num:   "SimHei","黑体","Arial Black",sans-serif;
+
+    /* ============ 字号层级（源自 PDF span 尺寸，pt） ============ */
+    --fs-metric: 78px;   /* 巨型指标数字（SimHei） */
+    --fs-num-lg: 32px;   /* 大数字/章节号 */
+    --fs-title:  20px;   /* 页标题 */
+    --fs-sub:    18px;   /* 小节标题 */
+    --fs-h3:     15.9px; /* 表头/三级标题 */
+    --fs-body:   14px;   /* 正文 */
+    --fs-cell:   12px;   /* 表格单元格 */
+    --fs-note:   9.9px;  /* 数据来源/脚注 */
+    --fs-page:   9.9px;  /* 页码 */
+
+    /* ============ 版式常量 ============ */
+    --canvas-w: 960px;
+    --canvas-h: 540px;
+    --margin-x: 54px;     /* 页边距（标题左缘） */
+    --title-y: 50px;      /* 标题顶缘 */
+    --logo-box: 169px 47px;  /* Logo 占位盒（右上 749,28 → 917,75） */
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:#eef1f6;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:var(--fs-body);
+    line-height:1.6;
+  }
+
+  /* ============ 文档外壳 ============ */
+  .doc{
+    max-width:1080px;
+    margin:0 auto;
+    padding:48px 28px 120px;
+  }
+  .doc h1{ font-family:var(--font-title); color:var(--navy); font-size:26px; margin:0 0 4px; }
+  .doc .sub{ color:var(--ink-2); font-size:14px; margin:0 0 32px; }
+
+  section.block{ margin:40px 0; }
+  section.block > h2{
+    font-family:var(--font-title); color:var(--navy); font-size:18px;
+    border-left:5px solid var(--orange); padding-left:12px; margin:0 0 18px;
+  }
+
+  /* ============ 元数据 / QA 状态 ============ */
+  .meta{
+    background:#fff; border:1px solid var(--border-gray); border-radius:6px;
+    padding:18px 20px; font-size:13px; color:var(--ink-2);
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px 24px;
+  }
+  .meta b{ color:var(--navy); font-family:var(--font-title); }
+  .qa-badge{ display:inline-block; padding:1px 8px; border-radius:10px; font-size:11px; font-weight:bold; }
+  .qa-pass{ background:#e4f5e4; color:#2e7d32; }
+  .qa-notrun{ background:#fff4e0; color:#b26a00; }
+
+  /* ============ 色板 ============ */
+  .swatches{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .swatch{ background:#fff; border:1px solid var(--border-gray); border-radius:6px; overflow:hidden; }
+  .swatch .chip{ height:52px; }
+  .swatch .label{ padding:6px 10px; font-size:11px; color:var(--ink-2); font-family:var(--font-title); }
+  .swatch .label code{ float:right; color:var(--ink); font-size:11px; }
+
+  .type-scale{ background:#fff; border:1px solid var(--border-gray); border-radius:6px; padding:14px 18px; }
+  .type-scale .row{ display:flex; align-items:baseline; gap:14px; border-bottom:1px dashed #eee; padding:6px 0; }
+  .type-scale .row:last-child{ border-bottom:none; }
+  .type-scale .size{ width:56px; font-family:var(--font-num); color:var(--orange); font-size:12px; flex:none; }
+  .type-scale .sample{ color:var(--navy); }
+
+  /* ============ 幻灯片画布 ============ */
+  .slide-wrap{ margin:26px 0; }
+  .slide-wrap .cap{
+    font-family:var(--font-title); font-size:13px; color:var(--ink-2); margin:0 0 8px;
+  }
+  .slide-wrap .cap .id{ color:var(--orange); font-weight:bold; margin-right:8px; }
+  .slide-wrap .cap .occ{ float:right; color:var(--gray); font-size:11px; }
+  .slide{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:var(--paper);
+    border:1px solid var(--border-gray);
+    box-shadow:0 2px 10px rgba(15,39,79,.08);
+    overflow:hidden;
+  }
+  .slide::after{ /* 页码占位示意（右下） */
+    content:"[PAGE NUMBER]";
+    position:absolute; right:14px; bottom:8px;
+    font-size:var(--fs-page); color:var(--gray); font-family:var(--font-title);
+  }
+  /* 装饰层：统一用 SVG 承载（可随 16:9 画布等比缩放） */
+  .deco{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+
+  /* ---- 共享组件：页眉（标题 + 左竖条 + Logo 占位） ---- */
+  .slide .hdr{
+    position:absolute; top:var(--title-y); left:var(--margin-x); right:var(--margin-x);
+    display:flex; align-items:flex-start; justify-content:space-between;
+  }
+  .slide .hdr .ttl{ font-family:var(--font-title); font-weight:bold; font-size:var(--fs-title); color:var(--navy); line-height:1.3; }
+  .logo-slot{
+    width:169px; height:47px; flex:none;
+    border:1.5px dashed var(--border-gray); border-radius:4px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gray); font-size:12px; font-family:var(--font-title);
+    background:#fafbfc;
+  }
+
+  /* ---- 共享组件：数据来源脚注（左下） ---- */
+  .srcnote{
+    position:absolute; left:var(--margin-x); bottom:10px;
+    font-size:var(--fs-note); color:var(--ink);
+  }
+
+  /* ---- 共享组件：图表框 / 图片占位 ---- */
+  .chartbox{
+    border:1.5px dashed var(--border-gray); background:#fafbfc; border-radius:4px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gray); font-size:12px; font-family:var(--font-title);
+  }
+  .imgph{ background:#eef1f6; }
+
+  /* ---- 共享组件：表格 ---- */
+  table.data{ width:100%; border-collapse:collapse; font-size:var(--fs-cell); }
+  table.data thead th{
+    background:var(--navy-deep); color:#fff; font-family:var(--font-title); font-weight:bold;
+    padding:7px 10px; text-align:center; border:1px solid var(--navy-deep);
+  }
+  table.data tbody td{
+    border:1px solid var(--border-gray); padding:6px 10px; text-align:center; color:var(--ink);
+  }
+  table.data tbody tr:nth-child(even) td{ background:var(--fill-light); }
+  table.data tbody tr:nth-child(odd) td{ background:#fff; }
+
+  /* ---- 卡片 ---- */
+  .cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card{ border-radius:6px; overflow:hidden; border:1px solid var(--border-gray); }
+  .card .head{ height:10px; }
+  .card .body{ padding:14px 16px; font-size:var(--fs-cell); color:var(--ink); min-height:120px; }
+
+  /* ============ 具体 archetype 布局 ============ */
+  /* VD-001 封面：深蓝上部 + 红弧分界 + 白色下部 */
+  .cover-title{ position:absolute; left:0; right:0; top:120px; text-align:center; color:#fff; }
+  .cover-title .main{ font-family:var(--font-title); font-weight:bold; font-size:38px; }
+  .cover-title .sub-line{ font-family:var(--font-title); font-size:24px; margin-top:12px; letter-spacing:2px; }
+  .cover-foot{ position:absolute; left:0; right:0; bottom:34px; text-align:center; color:var(--navy); }
+  .cover-foot .kicker{ font-size:var(--fs-body); }
+  .cover-foot .date{ font-size:var(--fs-body); margin-top:6px; }
+
+  /* VD-002 章节隔页/目录页：左半圆("目录"/CONTENTS) + 右章节列表(当前高亮) */
+  .div-body{ position:absolute; left:40%; right:6%; top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; }
+  .div-body .chapter{ font-family:var(--font-title); font-size:28px; color:#bfbfbf; line-height:1.35; padding:7px 0; }
+  .div-body .chapter.active{ color:var(--navy); font-weight:bold; }
+
+  /* VD-005 双区（左叙事 + 右图表） */
+  .split{ position:absolute; top:96px; left:var(--margin-x); right:var(--margin-x); bottom:26px; display:grid; grid-template-columns:44% 54%; gap:2%; }
+  .split .narr{ font-size:var(--fs-body); }
+  .split .narr h4{ font-family:var(--font-title); font-size:var(--fs-h3); color:var(--navy); margin:0 0 8px; }
+  .split .narr ul{ margin:0; padding-left:0; list-style:none; }
+  .split .narr li{ position:relative; padding-left:16px; margin:6px 0; }
+  .split .narr li::before{ content:""; position:absolute; left:0; top:8px; width:7px; height:7px; background:var(--blue); border-radius:50%; }
+  .split .exhibit{ display:flex; flex-direction:column; gap:10px; }
+
+  .callout{
+    border-left:4px solid var(--orange); background:var(--fill-blue-light);
+    padding:10px 14px; font-size:var(--fs-cell); color:var(--navy);
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <h1>IC Deck 视觉模板</h1>
+  <p class="sub">Visual Template · 来源视觉风格参考（非目标公司强制品牌规范）</p>
+
+  <!-- ===================== 元数据 ===================== -->
+  <section class="block">
+    <h2>元数据 / QA 状态</h2>
+    <div class="meta">
+      <div><b>来源格式</b><br>PPTX 导出 PDF（Slide，61 页）</div>
+      <div><b>画布</b><br>960 × 540（16:9）</div>
+      <div><b>Logo 处理</b><br><code>placeholder</code>（<code>[LOGO]</code> 占位）</div>
+      <div><b>抽取版本</b><br>visual-only · v2（已补装饰母题）</div>
+      <div><b>STRUCTURAL</b><br><span class="qa-badge qa-pass">PASS</span></div>
+      <div><b>VISUAL</b><br><span class="qa-badge qa-pass">PASS</span>（playwright 渲染 + vision 对照）</div>
+      <div><b>CONTENT_NEUTRALITY</b><br><span class="qa-badge qa-pass">PASS</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 设计令牌 ===================== -->
+  <section class="block">
+    <h2>全局设计令牌（Global Design Tokens）</h2>
+    <h3 style="font-family:var(--font-title);font-size:14px;color:var(--ink-2);margin:14px 0 8px;">色彩体系</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#0f274f"></div><div class="label">主色·深海军蓝<code>#0f274f</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#001f5f"></div><div class="label">表头深色<code>#001f5f</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#4774ca"></div><div class="label">辅色·蓝<code>#4774ca</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#2d53a0"></div><div class="label">辅色·中蓝<code>#2d53a0</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#e84f25"></div><div class="label">强调·橙<code>#e84f25</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#ed822e"></div><div class="label">强调·橙2<code>#ed822e</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#c00000"></div><div class="label">强调·红（弧线/描边）<code>#c00000</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#75bc42"></div><div class="label">正向·绿<code>#75bc42</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#00afef"></div><div class="label">辅助·青<code>#00afef</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#000000"></div><div class="label">正文<code>#000000</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#404040"></div><div class="label">次级正文<code>#404040</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#f1f1f1"></div><div class="label">隔行浅灰<code>#f1f1f1</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#e9ebf6"></div><div class="label">浅蓝灰填充<code>#e9ebf6</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#cfd5eb"></div><div class="label">中浅蓝填充<code>#cfd5eb</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#d9d9d9"></div><div class="label">边框/表头灰<code>#d9d9d9</code></div></div>
+    </div>
+
+    <h3 style="font-family:var(--font-title);font-size:14px;color:var(--ink-2);margin:22px 0 8px;">配色语义（使用场景）</h3>
+    <div class="meta">
+      <div><b>深海军蓝 #0f274f</b><br>标题、竖条、表头（中性主色）</div>
+      <div><b>橙 #e84f25</b><br>强调数字、增量盘、正向高亮</div>
+      <div><b>红 #c00000</b><br>警示、风险、封面弧线（仅负面语义）</div>
+      <div><b>蓝 #4774ca</b><br>辅色、卡片、柱条、基本盘</div>
+      <div><b>绿 #75bc42</b><br>正向指标（不与红混用）</div>
+      <div><b>浅蓝灰 #e9ebf6</b><br>卡片填充、分区底色</div>
+    </div>
+
+    <h3 style="font-family:var(--font-title);font-size:14px;color:var(--ink-2);margin:22px 0 8px;">字体层级</h3>
+    <div class="type-scale">
+      <div class="row"><span class="size">78px</span><span class="sample" style="font-family:var(--font-num);font-size:78px;">1234</span><span style="color:var(--ink-2);font-size:12px;">巨型指标数字（SimHei）</span></div>
+      <div class="row"><span class="size">32px</span><span class="sample" style="font-family:var(--font-num);font-size:32px;">一二三四</span><span style="color:var(--ink-2);font-size:12px;">章节号/大数字</span></div>
+      <div class="row"><span class="size">20px</span><span class="sample" style="font-family:var(--font-title);font-weight:bold;font-size:20px;">页标题 Title</span></div>
+      <div class="row"><span class="size">15.9px</span><span class="sample" style="font-family:var(--font-title);font-size:15.9px;">小节标题 / 表头</span></div>
+      <div class="row"><span class="size">14px</span><span class="sample" style="font-family:var(--font-body);font-size:14px;">正文段落（楷体）Body text</span></div>
+      <div class="row"><span class="size">12px</span><span class="sample" style="font-size:12px;">表格单元格 Table cell</span></div>
+      <div class="row"><span class="size">9.9px</span><span class="sample" style="font-size:9.9px;color:var(--gray);">数据来源 / 页码</span></div>
+    </div>
+
+    <h3 style="font-family:var(--font-title);font-size:14px;color:var(--ink-2);margin:22px 0 8px;">画布缩放与字号映射（关键）</h3>
+    <div class="meta" style="grid-template-columns:1fr;">
+      <div><b>缩放规则</b>：源画布 960×540 → 目标渲染 1920×1080，字号与尺寸 <b>×2</b>。本模板记录的是源画布字号；下游渲染时必须 ×2，否则正文仅 14px、表格仅 12px，投屏不可读（联合光学 deck 教训：正文 14px、卡片信息 14px 均被投委会指为「太小」）。</div>
+    </div>
+    <table class="data" style="margin-top:12px;">
+      <thead><tr><th>层级</th><th>源画布（960）</th><th>目标画布（1920，×2）</th><th>最小可读</th></tr></thead>
+      <tbody>
+        <tr><td>页标题 ttl</td><td>20px</td><td>36–40px</td><td>结论式标题</td></tr>
+        <tr><td>小节标题 h4</td><td>15.9px</td><td>30–32px</td><td>分区标题</td></tr>
+        <tr><td>正文 body</td><td>14px</td><td>26–28px</td><td>≥26px</td></tr>
+        <tr><td>表格 cell</td><td>12px</td><td>24px</td><td>≥24px</td></tr>
+        <tr><td>KPI 数字</td><td>—</td><td>44px</td><td>巨型指标</td></tr>
+        <tr><td>脚注/页码</td><td>9.9px</td><td>18–20px</td><td>≥18px</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:var(--font-title);font-size:14px;color:var(--ink-2);margin:22px 0 8px;">版式常量</h3>
+    <div class="meta" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+      <div><b>画布</b><br>960 × 540 · 16:9</div>
+      <div><b>页边距</b><br>左右 54px</div>
+      <div><b>标题顶缘</b><br>y = 50px · 左对齐</div>
+      <div><b>标题左竖条</b><br>x=40 · 宽 2px · 满标题高</div>
+      <div><b>Logo 位</b><br>右上 749,28 → 917,75（169×47）</div>
+      <div><b>页码位</b><br>右下 · 9.9px · #898989</div>
+      <div><b>数据来源</b><br>左下 · 9.9px</div>
+    </div>
+  </section>
+
+  <!-- ===================== 共享组件 ===================== -->
+  <section class="block">
+    <h2>共享组件（Shared Components）</h2>
+    <div class="slide-wrap">
+      <p class="cap"><span class="id">COMP-01</span>页眉（标题 + 左竖条 + Logo）/ 页脚 / 表格 / 脚注</p>
+      <div class="slide">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="40" y="0" width="2" height="81" fill="#0f274f"/>
+        </svg>
+        <div class="hdr">
+          <div class="ttl">[SLIDE TITLE]</div>
+          <div class="logo-slot">[LOGO]</div>
+        </div>
+        <div style="position:absolute;top:110px;left:54px;right:54px;">
+          <table class="data">
+            <thead><tr><th>[列标题]</th><th>[列标题]</th><th>[列标题]</th><th>[列标题]</th></tr></thead>
+            <tbody>
+              <tr><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td></tr>
+              <tr><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td></tr>
+              <tr><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="srcnote">[SOURCE NOTE]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 布局原型 ===================== -->
+  <section class="block">
+    <h2>布局原型（Layout Archetypes）</h2>
+    <p style="font-size:13px;color:var(--ink-2);">仅收录出现 ≥2 页且空间构图实质相似的 recurring 原型；one-off 布局未纳入。</p>
+    <div class="meta" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:6px;">
+      <div><a href="#VD-001" style="color:var(--blue);text-decoration:none;">VD-001 封面 / 封底</a> · 2 页</div>
+      <div><a href="#VD-002" style="color:var(--blue);text-decoration:none;">VD-002 章节隔页</a> · 5 页</div>
+      <div><a href="#VD-003" style="color:var(--blue);text-decoration:none;">VD-003 数据表内容页</a> · ≥14 页</div>
+      <div><a href="#VD-004" style="color:var(--blue);text-decoration:none;">VD-004 三栏卡片页</a> · 4 页</div>
+      <div><a href="#VD-005" style="color:var(--blue);text-decoration:none;">VD-005 双区内容页</a> · ≥20 页</div>
+    </div>
+
+    <!-- VD-001 -->
+    <section class="slide-wrap" id="VD-001" data-archetype-id="VD-001">
+      <p class="cap"><span class="id">VD-001</span>封面 / 封底（深蓝上部 + 全宽红弧 + 白色下部）<span class="occ">出现 2 页</span></p>
+      <div class="slide" data-archetype="VD-001" data-variant="cover" data-source="p1,p44">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="coverGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0f274f"/>
+              <stop offset="1" stop-color="#2d53a0"/>
+            </linearGradient>
+          </defs>
+          <rect width="960" height="540" fill="url(#coverGrad)"/>
+          <path d="M0,540 L960,540 L960,336 Q480,470 0,334 Z" fill="#ffffff"/>
+          <path d="M0,336 Q480,470 958,338" stroke="#c00000" stroke-width="13" fill="none"/>
+        </svg>
+        <div class="cover-title">
+          <div class="main">[TARGET COMPANY]</div>
+          <div class="sub-line">项目投资建议书</div>
+        </div>
+        <div class="cover-foot">
+          <div class="kicker">[项目组：成员名单]</div>
+          <div class="date">[DATE]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VD-002 -->
+    <section class="slide-wrap" id="VD-002" data-archetype-id="VD-002">
+      <p class="cap"><span class="id">VD-002</span>章节隔页/目录页（左半圆"目录"/CONTENTS + 红边 + 右章节列表·当前高亮）<span class="occ">出现 5 页</span></p>
+      <div class="slide" data-archetype="VD-002" data-variant="divider" data-source="p5,p16,p32,p38,p40">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="0" cy="270" r="346" fill="#0f274f" stroke="#c00000" stroke-width="5"/>
+          <text x="173" y="262" fill="#ffffff" font-family="Microsoft YaHei" font-weight="bold" font-size="84" text-anchor="middle">目录</text>
+          <text x="173" y="308" fill="#ffffff" font-family="Arial" font-size="20" letter-spacing="8" text-anchor="middle">CONTENTS</text>
+        </svg>
+        <div class="div-body">
+          <div class="chapter">一、[章节标题]</div>
+          <div class="chapter active">二、[章节标题]</div>
+          <div class="chapter">三、[章节标题]</div>
+          <div class="chapter">四、[章节标题]</div>
+          <div class="chapter">五、[章节标题]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VD-003 -->
+    <section class="slide-wrap" id="VD-003" data-archetype-id="VD-003">
+      <p class="cap"><span class="id">VD-003</span>数据表内容页（标题 + 主表）<span class="occ">出现 ≥14 页</span></p>
+      <div class="slide" data-archetype="VD-003" data-variant="table" data-source="p2,p3,p12,p27,p28,p34,p45-p48,p50-p55">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="40" y="0" width="2" height="81" fill="#0f274f"/>
+        </svg>
+        <div class="hdr">
+          <div class="ttl">[SLIDE TITLE]</div>
+          <div class="logo-slot">[LOGO]</div>
+        </div>
+        <div style="position:absolute;top:104px;left:54px;right:54px;bottom:30px;">
+          <table class="data" style="height:100%;">
+            <thead><tr><th>[列标题]</th><th>[列标题]</th><th>[列标题]</th><th>[列标题]</th><th>[列标题]</th></tr></thead>
+            <tbody>
+              <tr><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td></tr>
+              <tr><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td></tr>
+              <tr><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td></tr>
+              <tr><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td><td>[单元格]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="srcnote">[SOURCE NOTE]</div>
+      </div>
+    </section>
+
+    <!-- VD-004 -->
+    <section class="slide-wrap" id="VD-004" data-archetype-id="VD-004">
+      <p class="cap"><span class="id">VD-004</span>三栏卡片页（标题 + 三列卡片）<span class="occ">出现 4 页</span></p>
+      <div class="slide" data-archetype="VD-004" data-variant="cards3" data-source="p8,p17,p26,p42">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="40" y="0" width="2" height="81" fill="#0f274f"/>
+        </svg>
+        <div class="hdr">
+          <div class="ttl">[SLIDE TITLE]</div>
+          <div class="logo-slot">[LOGO]</div>
+        </div>
+        <div style="position:absolute;top:104px;left:54px;right:54px;bottom:30px;">
+          <div class="cards3" style="height:100%;">
+            <div class="card"><div class="head" style="background:var(--blue);"></div><div class="body">[CARD TITLE]<br>[卡片内容占位]<br>[卡片内容占位]</div></div>
+            <div class="card"><div class="head" style="background:var(--orange);"></div><div class="body">[CARD TITLE]<br>[卡片内容占位]<br>[卡片内容占位]</div></div>
+            <div class="card"><div class="head" style="background:var(--navy);"></div><div class="body">[CARD TITLE]<br>[卡片内容占位]<br>[卡片内容占位]</div></div>
+          </div>
+        </div>
+        <div class="srcnote">[SOURCE NOTE]</div>
+      </div>
+    </section>
+
+    <!-- VD-005 -->
+    <section class="slide-wrap" id="VD-005" data-archetype-id="VD-005">
+      <p class="cap"><span class="id">VD-005</span>双区内容页（左叙事 + 右图表/视觉）<span class="occ">出现 ≥20 页</span></p>
+      <div class="slide" data-archetype="VD-005" data-variant="split" data-source="p9,p10,p18-p25,p29-p31,p33-p37,p39,p56-p61">
+        <svg class="deco" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="40" y="0" width="2" height="81" fill="#0f274f"/>
+        </svg>
+        <div class="hdr">
+          <div class="ttl">[SLIDE TITLE]</div>
+          <div class="logo-slot">[LOGO]</div>
+        </div>
+        <div class="split">
+          <div class="narr">
+            <h4>[SUBHEADING]</h4>
+            <ul>
+              <li>[叙述要点占位]</li>
+              <li>[叙述要点占位]</li>
+              <li>[叙述要点占位]</li>
+            </ul>
+            <div class="callout">[KEY TAKEAWAY]</div>
+          </div>
+          <div class="exhibit">
+            <div class="chartbox" style="flex:1;">[CHART AREA]</div>
+            <div class="chartbox" style="height:90px;">[TABLE AREA / IMAGE PLACEHOLDER]</div>
+          </div>
+        </div>
+        <div class="srcnote">[SOURCE NOTE]</div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===================== 装饰母题 ===================== -->
+  <section class="block">
+    <h2>重复装饰母题（Recurring Decorative Elements）</h2>
+    <div class="meta" style="grid-template-columns:1fr;">
+      <div><b>DEC-01 标题左侧竖条</b> — 深海军蓝（#0f274f）2px 竖条，位于标题左侧页边距内（x≈40），自上缘贯穿标题高度，跨所有正文页重复。</div>
+      <div><b>DEC-02 半圆 + 红边</b> — 左侧半圆（深海军蓝填充）外圈正红描边（#c00000），圆心贴左缘、上下出血；出现在目录页与全部章节隔页。</div>
+      <div><b>DEC-03 封面全宽红弧</b> — 横贯页宽的正红弧形色带（#c00000，微笑形），分隔封面上部深蓝区与下部白区。</div>
+      <div><b>DEC-04 深色表头带</b> — 表格首行深海军蓝（#001f5f/#1e386b）实色带 + 白字，多页复用。</div>
+      <div><b>DEC-05 隔行浅灰填充</b> — 表格数据行 #f1f1f1 / #ffffff 交替，跨多页复用。</div>
+      <div><b>DEC-06 浅蓝灰填充面</b> — #e9ebf6 / #cfd5eb / #dae2f5 用于分区底色与进度条背景，跨多页复用。</div>
+      <div><b>DEC-07 橙色强调</b> — #e84f25 / #ed822e 用于强调数字、分隔线与卡片顶条，跨多页复用。</div>
+    </div>
+    <p style="font-size:12px;color:var(--gray);margin-top:14px;">
+      Logo 处理：<code>placeholder</code> — 来源右上角 Logo（169×47，投资人标识）已以 <code>[LOGO]</code> 占位，保留位置与比例。
+      半圆/红弧/天际线/地图等栅格艺术以 CSS/SVG 重建，未嵌入源图；客户/供应商/竞争关系图、产品照片、芯片架构图等信息性资产默认移除，仅保留通用布局与占位框。
+    </p>
+  </section>
+
+</div>
+</body>
+</html>

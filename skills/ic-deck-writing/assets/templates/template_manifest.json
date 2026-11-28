@@ -1,0 +1,20 @@
+{
+  "template_file": "default_ic_deck_template.md",
+  "source_file": "ic-deck-template-hongjun-1028.md",
+  "source_version": "2026-10-28",
+  "sha256": "b154bfb83bfa7c130b2a6f29309a61a71fedadc7c193491168a09063f67ecca3",
+  "template_mode": "slide",
+  "output_language": "zh-CN",
+  "baseline_core_slides": 25,
+  "conditional_backup_slides": 4,
+  "conditional_appendix_slides": 4,
+  "applicability_classes": [
+    "core_fit",
+    "adapt_fit",
+    "out_of_scope"
+  ],
+  "visual_template_file": "default_visual_template.html",
+  "visual_sha256": "aa64a953dcaa6760919ee6f6af0a240148d05560e8399a66a9b36ffb95efa210",
+  "logical_layout_file": "logical_layout_library.html",
+  "logical_layout_sha256": "64276ee64aeb73f7aa0c1bca739874123a8d38fb384f4bade8ccbd883e1eac73"
+}

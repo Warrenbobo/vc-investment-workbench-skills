@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "demo-project-001",
+  "requirement_id": "VR-S08-001",
+  "generated_at": "2026-11-21T00:00:00Z",
+  "search_scope": {
+    "catalog_version": "1.1.0",
+    "index_status": "current",
+    "search_methods": [
+      "entity_lookup",
+      "structured_sql",
+      "fts5_trigram"
+    ]
+  },
+  "candidate_count": 2,
+  "matched_assets": [
+    {
+      "image_id": "IMG-000001",
+      "entity_id": "ENT-PRODUCT-A",
+      "qualification": "ready",
+      "match_reason": "Confirmed depicts link to Product A; high-resolution standalone product photograph.",
+      "qualification_rationale": "Identity and source association are confirmed; intrinsic visual status is usable and the image fits the product-showcase role.",
+      "technical_visual_status": "usable",
+      "source_occurrence_ids": [
+        "OCC-000001"
+      ]
+    },
+    {
+      "image_id": "IMG-000003",
+      "entity_id": "ENT-PRODUCT-B",
+      "qualification": "conditional",
+      "match_reason": "The brochure screenshot mentions Product B but does not clearly depict it as a standalone product.",
+      "qualification_rationale": "Low-resolution screenshot; relationship is mentions rather than depicts, so it cannot satisfy a primary product-photo requirement.",
+      "technical_visual_status": "conditional",
+      "source_occurrence_ids": [
+        "OCC-000003"
+      ]
+    }
+  ],
+  "coverage": {
+    "required_entity_count": 3,
+    "qualified_entity_count": 1,
+    "missing_entities": [
+      "ENT-PRODUCT-C"
+    ],
+    "insufficient_entities": [
+      "ENT-PRODUCT-B"
+    ]
+  },
+  "overall_status": "insufficient",
+  "notes": [
+    "Do not fill missing Product B or Product C slots with unrelated or generated images.",
+    "Request additional project source materials for missing product visuals."
+  ]
+}

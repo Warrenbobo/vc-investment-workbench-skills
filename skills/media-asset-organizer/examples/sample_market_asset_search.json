@@ -1,0 +1,34 @@
+{
+  "query": "China wafer inspection equipment market forecast",
+  "entity_filters": [
+    "ENT-MARKET-WAFER"
+  ],
+  "search_methods": [
+    "entity_lookup",
+    "structured_sql",
+    "fts5_trigram"
+  ],
+  "total_matches": 1,
+  "results": [
+    {
+      "image_id": "IMG-000004",
+      "title": "China Wafer Inspection Equipment Market Forecast",
+      "entity_id": "ENT-MARKET-WAFER",
+      "relationship": "evidences",
+      "content_type": "chart",
+      "primary_dimension_id": "D06",
+      "technical_visual_status": "usable",
+      "memo_value": 3,
+      "deck_value": 3,
+      "source": "Industry_Report.pdf, p.45",
+      "match_reason": "Chart title and labels match the target market segment; Writer must still verify scope, dates, units and source reliability."
+    }
+  ],
+  "pagination": {
+    "limit": 20,
+    "offset": 0,
+    "has_more": false
+  },
+  "index_status": "current",
+  "qualification_warning": "Intrinsic usability does not establish the truth or current validity of the market data."
+}

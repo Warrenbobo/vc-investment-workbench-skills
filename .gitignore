@@ -1,0 +1,21 @@
+# Restored locally: skills/md-to-docx/scripts && npm install
+node_modules/
+
+# Python bytecode and virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+credentials.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

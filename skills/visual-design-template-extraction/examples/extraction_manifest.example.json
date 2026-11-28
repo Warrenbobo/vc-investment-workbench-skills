@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "source_id": "SRC-001",
+    "format": "pptx",
+    "slide_count": 18,
+    "render_ground_truth": "available"
+  },
+  "mode": "pptx_slides",
+  "canvas": {
+    "logical_width": 1920,
+    "logical_height": 1080,
+    "aspect_ratio": "16:9",
+    "source_ratio_preserved": true
+  },
+  "master_effectiveness": {
+    "status": "partially_effective",
+    "render_crosscheck_completed": true
+  },
+  "archetypes": [
+    {
+      "archetype_id": "VD-001",
+      "name": "Two-column analytical layout",
+      "occurrence_count": 4,
+      "source_slide_refs": ["S003", "S005", "S009", "S012"]
+    },
+    {
+      "archetype_id": "VD-002",
+      "name": "Full-width visual layout",
+      "occurrence_count": 2,
+      "source_slide_refs": ["S007", "S014"]
+    }
+  ],
+  "decorations": [
+    {
+      "decoration_id": "DEC-001",
+      "type": "background_texture",
+      "occurrence_count": 8,
+      "asset_path": "assets/backgrounds/bg_001.svg"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "AST-001",
+      "path": "assets/backgrounds/bg_001.svg",
+      "class": "background",
+      "included_in_neutral_base": true
+    }
+  ],
+  "logo": {
+    "base_treatment": "placeholder",
+    "pptx_candidates_staged": 1,
+    "insertion_authorized": false
+  },
+  "qa": {
+    "STRUCTURAL_PASS": "PASS",
+    "ASSET_PASS": "PASS",
+    "VISUAL_PASS": "PASS",
+    "CONTENT_NEUTRALITY_PASS": "PASS",
+    "ADAPTER_TRACEABILITY_PASS": "PASS"
+  },
+  "limitations": []
+}

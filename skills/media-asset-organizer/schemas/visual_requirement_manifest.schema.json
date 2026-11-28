@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:media-asset-organizer:visual-requirement-manifest:1.0.0",
+  "title": "Writing-task Visual Requirement Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "requirement_id",
+    "target",
+    "purpose",
+    "visual_role",
+    "required_entities",
+    "preferred_asset_types",
+    "coverage_rule"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "slide",
+            "document_section"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "visual_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required_entities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ENT-[A-Z0-9][A-Z0-9_-]*$"
+      }
+    },
+    "preferred_asset_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required_content": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "query_hints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_coverage",
+        "minimum_qualified_assets_per_entity"
+      ],
+      "properties": {
+        "entity_coverage": {
+          "enum": [
+            "all_required_entities",
+            "any_required_entity",
+            "not_applicable"
+          ]
+        },
+        "minimum_qualified_assets_per_entity": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "composition_preference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

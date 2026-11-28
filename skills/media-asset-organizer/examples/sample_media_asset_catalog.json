@@ -1,0 +1,695 @@
+{
+  "schema_version": "1.2.0",
+  "project_id": "demo-project-001",
+  "catalog_version": "1.2.0",
+  "generated_at": "2026-11-21T00:00:00Z",
+  "taxonomy_version": "user-supplied-general-vc-taxonomy",
+  "entities": [
+    {
+      "entity_id": "ENT-COMPANY-DEMO",
+      "entity_type": "company",
+      "canonical_name": "Synthetic Semiconductor Company",
+      "aliases": [
+        "Demo Semiconductor"
+      ],
+      "description": "Synthetic target-company entity used only in package examples.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-PRODUCT-A",
+      "entity_type": "product",
+      "canonical_name": "Product A",
+      "aliases": [
+        "PA-100",
+        "A-Series Product",
+        "产品A"
+      ],
+      "description": "Synthetic core product.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-PRODUCT-B",
+      "entity_type": "product",
+      "canonical_name": "Product B",
+      "aliases": [
+        "PB-200",
+        "产品B"
+      ],
+      "description": "Synthetic secondary product.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-TECH-INSPECTION",
+      "entity_type": "technology",
+      "canonical_name": "Wafer Inspection Technology",
+      "aliases": [
+        "Wafer Inspection"
+      ],
+      "description": "Synthetic technology entity.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-MARKET-WAFER",
+      "entity_type": "market_segment",
+      "canonical_name": "China Wafer Inspection Equipment Market",
+      "aliases": [
+        "China wafer inspection market",
+        "中国晶圆检测设备市场"
+      ],
+      "description": "Synthetic market segment entity.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-CUSTOMER-ALPHA",
+      "entity_type": "customer",
+      "canonical_name": "Customer Alpha",
+      "aliases": [
+        "Alpha"
+      ],
+      "description": "Synthetic customer entity.",
+      "status": "active"
+    },
+    {
+      "entity_id": "ENT-PRODUCT-C",
+      "entity_type": "product",
+      "canonical_name": "Product C",
+      "aliases": [
+        "PC-300",
+        "产品C"
+      ],
+      "description": "Synthetic third product required by the sample product-matrix task; no linked image asset is present.",
+      "status": "active"
+    }
+  ],
+  "assets": [
+    {
+      "image_id": "IMG-000001",
+      "asset_status": "active",
+      "image_path": "/demo-project/source/parsed/images/product_a_front.png",
+      "image_path_type": "absolute",
+      "file_name": "product_a_front.png",
+      "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hash_algorithm": "sha256",
+      "file_metadata": {
+        "format": "png",
+        "mime_type": "image/png",
+        "file_size_bytes": 100000,
+        "width": 2400,
+        "height": 1800,
+        "is_animated": false
+      },
+      "description": {
+        "title": "Product A — Front View",
+        "content_type": "photograph",
+        "main_subject": "Product A industrial inspection equipment",
+        "content_description": "A front three-quarter photograph of the synthetic Product A unit on a neutral background.",
+        "observed_content": [
+          "The equipment housing and front optical assembly are visible.",
+          "The product is shown as a single standalone unit."
+        ],
+        "interpretation": [
+          "The image appears suitable for a product overview visual."
+        ],
+        "key_information": [
+          "Product A exterior appearance."
+        ],
+        "context_description": "Extracted from the synthetic company product catalogue.",
+        "evidence_role": "marketing_material"
+      },
+      "classification": {
+        "status": "classified",
+        "primary_dimension_id": "D04",
+        "secondary_dimension_ids": [
+          "D05"
+        ],
+        "tags": [
+          "product-a",
+          "industrial-equipment",
+          "product-photograph",
+          "产品A"
+        ],
+        "rationale": "Sample classification based on the synthetic image's primary subject (D04).",
+        "not_applicable_reason": null
+      },
+      "value_assessment": {
+        "memo": {
+          "score": 2,
+          "status": "completed",
+          "rationale": "Synthetic example rationale; assess value separately from image quality."
+        },
+        "deck": {
+          "score": 3,
+          "status": "completed",
+          "rationale": "Synthetic example rationale; assess communication value separately."
+        }
+      },
+      "quality": {
+        "readability": "high",
+        "visual_quality": "high",
+        "reusability": "high",
+        "limitations": []
+      },
+      "source_occurrences": [
+        {
+          "source_occurrence_id": "OCC-000001",
+          "image_file_path": "/demo-project/source/parsed/images/product_a_front.png",
+          "source_document_path": "/demo-project/source/raw/Product_Catalogue.pdf",
+          "source_document_name": "Product_Catalogue.pdf",
+          "source_artifact_id": "artifact-product-cat-v1",
+          "source_version": "v1",
+          "source_page_number": 12,
+          "source_page_label": "12",
+          "source_locator": "Product A product photo",
+          "extraction_method": "mineru",
+          "source_document_type": "product_catalogue",
+          "source_document_year": 2025,
+          "reporting_period": "2025",
+          "first_seen_at": "2026-11-21T00:00:00Z",
+          "last_seen_at": "2026-11-21T00:00:00Z"
+        },
+        {
+          "source_occurrence_id": "OCC-000006",
+          "image_file_path": "/demo-project/source/parsed/images/product_a_front.png",
+          "source_document_path": "/demo-project/source/raw/Company_Presentation.pdf",
+          "source_document_name": "Company_Presentation.pdf",
+          "source_artifact_id": "artifact-company-presentation-v1",
+          "source_version": "v1",
+          "source_page_number": 10,
+          "source_page_label": "10",
+          "source_locator": "Product A overview image",
+          "extraction_method": "other_parser",
+          "source_document_type": "company_presentation",
+          "source_document_year": 2025,
+          "reporting_period": "2025",
+          "first_seen_at": "2026-11-21T00:00:00Z",
+          "last_seen_at": "2026-11-21T00:00:00Z"
+        }
+      ],
+      "related_assets": [],
+      "processing": {
+        "vision_analysis_status": "completed",
+        "classification_status": "completed",
+        "value_assessment_status": "completed",
+        "last_inspected_at": "2026-11-21T00:00:00Z",
+        "last_processed_at": "2026-11-21T00:00:00Z"
+      },
+      "entity_links": [
+        {
+          "entity_id": "ENT-PRODUCT-A",
+          "relationship": "depicts",
+          "confidence": 0.99,
+          "link_status": "confirmed",
+          "evidence_basis": "Product name and image caption are explicitly associated in the source.",
+          "source_occurrence_id": "OCC-000001"
+        },
+        {
+          "entity_id": "ENT-COMPANY-DEMO",
+          "relationship": "belongs_to",
+          "confidence": 0.95,
+          "link_status": "confirmed",
+          "evidence_basis": "The source document is the target company's product catalogue.",
+          "source_occurrence_id": "OCC-000001"
+        }
+      ],
+      "intrinsic_qualification": {
+        "technical_visual_status": "usable",
+        "file_integrity_status": "verified",
+        "resolution_assessment": "sufficient",
+        "subject_completeness": "high",
+        "identity_confidence": "high",
+        "provenance_status": "complete",
+        "usage_restriction_status": "unknown",
+        "limitations": [
+          "Usage rights have not been independently assessed."
+        ],
+        "assessed_at": "2026-11-21T00:00:00Z"
+      }
+    },
+    {
+      "image_id": "IMG-000002",
+      "asset_status": "active",
+      "image_path": "/demo-project/source/parsed/images/product_a_architecture.png",
+      "image_path_type": "absolute",
+      "file_name": "product_a_architecture.png",
+      "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "hash_algorithm": "sha256",
+      "file_metadata": {
+        "format": "png",
+        "mime_type": "image/png",
+        "file_size_bytes": 100000,
+        "width": 1800,
+        "height": 1200,
+        "is_animated": false
+      },
+      "description": {
+        "title": "Product A — Internal Architecture Diagram",
+        "content_type": "diagram",
+        "main_subject": "Product A internal architecture",
+        "content_description": "A synthetic block diagram showing the main subsystems and data flow within Product A.",
+        "observed_content": [
+          "The diagram contains four labelled subsystems.",
+          "Arrows connect the sensing, processing and output blocks."
+        ],
+        "interpretation": [
+          "The diagram appears to explain product architecture and technical workflow."
+        ],
+        "key_information": [
+          "Subsystem relationships and data flow."
+        ],
+        "context_description": "Extracted from the synthetic technical due-diligence report.",
+        "evidence_role": "explanatory"
+      },
+      "classification": {
+        "status": "classified",
+        "primary_dimension_id": "D05",
+        "secondary_dimension_ids": [
+          "D04"
+        ],
+        "tags": [
+          "product-a",
+          "architecture",
+          "technical-diagram"
+        ],
+        "rationale": "Sample classification based on the synthetic image's primary subject (D05).",
+        "not_applicable_reason": null
+      },
+      "value_assessment": {
+        "memo": {
+          "score": 3,
+          "status": "completed",
+          "rationale": "Synthetic example rationale; assess value separately from image quality."
+        },
+        "deck": {
+          "score": 2,
+          "status": "completed",
+          "rationale": "Synthetic example rationale; assess communication value separately."
+        }
+      },
+      "quality": {
+        "readability": "high",
+        "visual_quality": "high",
+        "reusability": "high",
+        "limitations": []
+      },
+      "source_occurrences": [
+        {
+          "source_occurrence_id": "OCC-000002",
+          "image_file_path": "/demo-project/source/parsed/images/product_a_architecture.png",
+          "source_document_path": "/demo-project/source/raw/Technical_DD.pdf",
+          "source_document_name": "Technical_DD.pdf",
+          "source_artifact_id": "artifact-tech-dd-v1",
+          "source_version": "v1",
+          "source_page_number": 31,
+          "source_page_label": "31",
+          "source_locator": "Product A architecture figure",
+          "extraction_method": "mineru",
+          "source_document_type": "technical_due_diligence",
+          "source_document_year": 2025,
+          "reporting_period": "2025",
+          "first_seen_at": "2026-11-21T00:00:00Z",
+          "last_seen_at": "2026-11-21T00:00:00Z"
+        }
+      ],
+      "related_assets": [],
+      "processing": {
+        "vision_analysis_status": "completed",
+        "classification_status": "completed",
+        "value_assessment_status": "completed",
+        "last_inspected_at": "2026-11-21T00:00:00Z",
+        "last_processed_at": "2026-11-21T00:00:00Z"
+      },
+      "entity_links": [
+        {
+          "entity_id": "ENT-PRODUCT-A",
+          "relationship": "depicts",
+          "confidence": 0.97,
+          "link_status": "confirmed",
+          "evidence_basis": "Figure title identifies Product A.",
+          "source_occurrence_id": "OCC-000002"
+        },
+        {
+          "entity_id": "ENT-TECH-INSPECTION",
+          "relationship": "evidences",
+          "confidence": 0.88,
+          "link_status": "inferred",
+          "evidence_basis": "The diagram describes the inspection technology used by Product A.",
+          "source_occurrence_id": "OCC-000002"
+        }
+      ],
+      "intrinsic_qualification": {
+        "technical_visual_status": "usable",
+        "file_integrity_status": "verified",
+        "resolution_assessment": "sufficient",
+        "subject_completeness": "high",
+        "identity_confidence": "high",
+        "provenance_status": "complete",
+        "usage_restriction_status": "unknown",
+        "limitations": [
+          "Usage rights have not been independently assessed."
+        ],
+        "assessed_at": "2026-11-21T00:00:00Z"
+      }
+    },
+    {
+      "image_id": "IMG-000003",
+      "asset_status": "active",
+      "image_path": "/demo-project/source/parsed/images/product_b_brochure.png",
+      "image_path_type": "absolute",
+      "file_name": "product_b_brochure.png",
+      "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "hash_algorithm": "sha256",
+      "file_metadata": {
+        "format": "png",
+        "mime_type": "image/png",
+        "file_size_bytes": 100000,
+        "width": 640,
+        "height": 480,
+        "is_animated": false
+      },
+      "description": {
+        "title": "Product B — Brochure Screenshot",
+        "content_type": "screenshot",
+        "main_subject": "Product B brochure panel",
+        "content_description": "A low-resolution screenshot of a brochure panel containing a small image and text referring to Product B.",
+        "observed_content": [
+          "The text Product B is visible.",
+          "The product image occupies a small area of the screenshot."
+        ],
+        "interpretation": [
+          "The image mentions Product B but does not provide a clear standalone product photograph."
+        ],
+        "key_information": [
+          "Product B is included in the brochure."
+        ],
+        "context_description": "Extracted from a synthetic company presentation.",
+        "evidence_role": "marketing_material"
+      },
+      "classification": {
+        "status": "classified",
+        "primary_dimension_id": "D04",
+        "secondary_dimension_ids": [],
+        "tags": [
+          "product-b",
+          "brochure",
+          "low-resolution",
+          "产品B"
+        ],
+        "rationale": "Sample classification based on the synthetic image's primary subject (D04).",
+        "not_applicable_reason": null
+      },
+      "value_assessment": {
+        "memo": {
+          "score": 1,
+          "status": "completed",
+          "rationale": "Synthetic example rationale; assess value separately from image quality."
+        },
+        "deck": {
+          "score": 1,
+          "status": "completed",
+          "rationale": "Synthetic example rationale; assess communication value separately."
+        }
+      },
+      "quality": {
+        "readability": "medium",
+        "visual_quality": "low",
+        "reusability": "low",
+        "limitations": [
+          "Low resolution.",
+          "Product image is small and surrounded by text."
+        ]
+      },
+      "source_occurrences": [
+        {
+          "source_occurrence_id": "OCC-000003",
+          "image_file_path": "/demo-project/source/parsed/images/product_b_brochure.png",
+          "source_document_path": "/demo-project/source/raw/Company_Presentation.pdf",
+          "source_document_name": "Company_Presentation.pdf",
+          "source_artifact_id": "artifact-company-presentation-v1",
+          "source_version": "v1",
+          "source_page_number": 22,
+          "source_page_label": "22",
+          "source_locator": "Product B brochure panel",
+          "extraction_method": "mineru",
+          "source_document_type": "company_presentation",
+          "source_document_year": 2025,
+          "reporting_period": "2025",
+          "first_seen_at": "2026-11-21T00:00:00Z",
+          "last_seen_at": "2026-11-21T00:00:00Z"
+        }
+      ],
+      "related_assets": [],
+      "processing": {
+        "vision_analysis_status": "completed",
+        "classification_status": "completed",
+        "value_assessment_status": "completed",
+        "last_inspected_at": "2026-11-21T00:00:00Z",
+        "last_processed_at": "2026-11-21T00:00:00Z"
+      },
+      "entity_links": [
+        {
+          "entity_id": "ENT-PRODUCT-B",
+          "relationship": "mentions",
+          "confidence": 0.93,
+          "link_status": "confirmed",
+          "evidence_basis": "Visible product name in the brochure panel; the depicted product identity is not confirmed.",
+          "source_occurrence_id": "OCC-000003"
+        }
+      ],
+      "intrinsic_qualification": {
+        "technical_visual_status": "conditional",
+        "file_integrity_status": "verified",
+        "resolution_assessment": "limited",
+        "subject_completeness": "medium",
+        "identity_confidence": "medium",
+        "provenance_status": "complete",
+        "usage_restriction_status": "unknown",
+        "limitations": [
+          "Not qualified as a primary product photograph.",
+          "Usage rights have not been independently assessed."
+        ],
+        "assessed_at": "2026-11-21T00:00:00Z"
+      }
+    },
+    {
+      "image_id": "IMG-000004",
+      "asset_status": "active",
+      "image_path": "/demo-project/source/parsed/images/market_forecast_chart.png",
+      "image_path_type": "absolute",
+      "file_name": "market_forecast_chart.png",
+      "content_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "hash_algorithm": "sha256",
+      "file_metadata": {
+        "format": "png",
+        "mime_type": "image/png",
+        "file_size_bytes": 100000,
+        "width": 1920,
+        "height": 1080,
+        "is_animated": false
+      },
+      "description": {
+        "title": "China Wafer Inspection Equipment Market Forecast",
+        "content_type": "chart",
+        "main_subject": "China wafer inspection equipment market size forecast",
+        "content_description": "A synthetic chart showing a market-size series and forecast period for China wafer inspection equipment. 该图表对应中国晶圆检测设备市场。",
+        "observed_content": [
+          "The chart title identifies China wafer inspection equipment.",
+          "The horizontal axis shows years 2022 to 2030.",
+          "A source note is visible below the chart.",
+          "图表标题包含中国晶圆检测设备市场。"
+        ],
+        "interpretation": [
+          "The chart appears to present a third-party market forecast; the figures require source-level verification before use."
+        ],
+        "key_information": [
+          "Market scope: China wafer inspection equipment.",
+          "Time range: 2022–2030."
+        ],
+        "context_description": "Extracted from a synthetic third-party industry report.",
+        "evidence_role": "third_party_claim"
+      },
+      "classification": {
+        "status": "classified",
+        "primary_dimension_id": "D06",
+        "secondary_dimension_ids": [
+          "D07"
+        ],
+        "tags": [
+          "market-size",
+          "wafer-inspection",
+          "forecast",
+          "chart",
+          "中国晶圆检测设备市场"
+        ],
+        "rationale": "Sample classification based on the synthetic image's primary subject (D06).",
+        "not_applicable_reason": null
+      },
+      "value_assessment": {
+        "memo": {
+          "score": 3,
+          "status": "completed",
+          "rationale": "Synthetic example rationale; assess value separately from image quality."
+        },
+        "deck": {
+          "score": 3,
+          "status": "completed",
+          "rationale": "Synthetic example rationale; assess communication value separately."
+        }
+      },
+      "quality": {
+        "readability": "high",
+        "visual_quality": "high",
+        "reusability": "high",
+        "limitations": [
+          "Figures are not independently verified by the organizer."
+        ]
+      },
+      "source_occurrences": [
+        {
+          "source_occurrence_id": "OCC-000004",
+          "image_file_path": "/demo-project/source/parsed/images/market_forecast_chart.png",
+          "source_document_path": "/demo-project/source/raw/Industry_Report.pdf",
+          "source_document_name": "Industry_Report.pdf",
+          "source_artifact_id": "artifact-industry-report-v1",
+          "source_version": "v1",
+          "source_page_number": 45,
+          "source_page_label": "45",
+          "source_locator": "Figure 6: market forecast",
+          "extraction_method": "mineru",
+          "source_document_type": "third_party_research_report",
+          "source_document_year": 2024,
+          "reporting_period": "2024",
+          "first_seen_at": "2026-11-21T00:00:00Z",
+          "last_seen_at": "2026-11-21T00:00:00Z"
+        }
+      ],
+      "related_assets": [],
+      "processing": {
+        "vision_analysis_status": "completed",
+        "classification_status": "completed",
+        "value_assessment_status": "completed",
+        "last_inspected_at": "2026-11-21T00:00:00Z",
+        "last_processed_at": "2026-11-21T00:00:00Z"
+      },
+      "entity_links": [
+        {
+          "entity_id": "ENT-MARKET-WAFER",
+          "relationship": "evidences",
+          "confidence": 0.95,
+          "link_status": "confirmed",
+          "evidence_basis": "Chart title and labels explicitly identify the market segment.",
+          "source_occurrence_id": "OCC-000004"
+        }
+      ],
+      "intrinsic_qualification": {
+        "technical_visual_status": "usable",
+        "file_integrity_status": "verified",
+        "resolution_assessment": "sufficient",
+        "subject_completeness": "high",
+        "identity_confidence": "high",
+        "provenance_status": "complete",
+        "usage_restriction_status": "unknown",
+        "limitations": [
+          "Data accuracy and usage rights require separate verification."
+        ],
+        "assessed_at": "2026-11-21T00:00:00Z"
+      }
+    },
+    {
+      "image_id": "IMG-000005",
+      "asset_status": "active",
+      "image_path": "/demo-project/source/parsed/images/erp_page_021.png",
+      "image_path_type": "absolute",
+      "file_name": "erp_page_021.png",
+      "content_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "hash_algorithm": "sha256",
+      "file_metadata": {
+        "format": "png",
+        "mime_type": "image/png",
+        "file_size_bytes": 100000,
+        "width": 1280,
+        "height": 720,
+        "is_animated": false
+      },
+      "description": {
+        "title": "Pending Visual Analysis",
+        "content_type": "unknown",
+        "main_subject": "Unknown",
+        "content_description": "Visual analysis has not been completed.",
+        "observed_content": [],
+        "interpretation": [],
+        "key_information": [],
+        "context_description": "",
+        "evidence_role": "unknown"
+      },
+      "classification": {
+        "status": "blocked",
+        "primary_dimension_id": null,
+        "secondary_dimension_ids": [],
+        "tags": [],
+        "rationale": "Sample classification based on the synthetic image's primary subject (unclassified).",
+        "not_applicable_reason": null
+      },
+      "value_assessment": {
+        "memo": {
+          "score": null,
+          "status": "blocked",
+          "rationale": "Not assessed in this sample."
+        },
+        "deck": {
+          "score": null,
+          "status": "blocked",
+          "rationale": "Not assessed in this sample."
+        }
+      },
+      "quality": {
+        "readability": "unknown",
+        "visual_quality": "unknown",
+        "reusability": "unknown",
+        "limitations": [
+          "Visual analysis is pending."
+        ]
+      },
+      "source_occurrences": [
+        {
+          "source_occurrence_id": "OCC-000005",
+          "image_file_path": "/demo-project/source/parsed/images/erp_page_021.png",
+          "source_document_path": "/demo-project/source/raw/ERP_Manual.pdf",
+          "source_document_name": "ERP_Manual.pdf",
+          "source_artifact_id": "artifact-erp-manual-v1",
+          "source_version": "v1",
+          "source_page_number": 21,
+          "source_page_label": "21",
+          "source_locator": "Page image extraction",
+          "extraction_method": "mineru",
+          "source_document_type": "erp_manual",
+          "source_document_year": 2023,
+          "reporting_period": "2023",
+          "first_seen_at": "2026-11-21T00:00:00Z",
+          "last_seen_at": "2026-11-21T00:00:00Z"
+        }
+      ],
+      "related_assets": [],
+      "processing": {
+        "vision_analysis_status": "pending",
+        "classification_status": "blocked",
+        "value_assessment_status": "blocked",
+        "last_inspected_at": null,
+        "last_processed_at": "2026-11-21T00:00:00Z"
+      },
+      "entity_links": [],
+      "intrinsic_qualification": {
+        "technical_visual_status": "unassessed",
+        "file_integrity_status": "not_checked",
+        "resolution_assessment": "unknown",
+        "subject_completeness": "unknown",
+        "identity_confidence": "unknown",
+        "provenance_status": "complete",
+        "usage_restriction_status": "unknown",
+        "limitations": [
+          "Visual analysis has not been performed."
+        ],
+        "assessed_at": null
+      }
+    }
+  ]
+}

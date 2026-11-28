@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "source_id": "synthetic-memo",
+  "source_version": "synthetic-v1",
+  "source_page_count": 3,
+  "visual_inventory_complete": true,
+  "inventory_methods": [
+    "mineru",
+    "native_object_extraction",
+    "page_render_visual_review"
+  ],
+  "pages": [
+    {
+      "pdf_page": 1,
+      "printed_page": "1",
+      "visual_items_detected": 1,
+      "asset_ids": ["IMG-001"],
+      "review_status": "reviewed"
+    },
+    {
+      "pdf_page": 2,
+      "printed_page": "2",
+      "visual_items_detected": 0,
+      "asset_ids": [],
+      "review_status": "reviewed"
+    },
+    {
+      "pdf_page": 3,
+      "printed_page": "3",
+      "visual_items_detected": 1,
+      "asset_ids": ["IMG-002"],
+      "review_status": "reviewed"
+    }
+  ],
+  "assets": [
+    {
+      "image_id": "IMG-001",
+      "pdf_page": 1,
+      "object_index": "page-1-visual-1",
+      "asset_path": "assets/images/img-001.png",
+      "asset_type": "chart",
+      "description": "Synthetic bar chart with quarterly categories",
+      "visible_text": ["Q1", "Q2", "Q3", "Q4"],
+      "evidence_ids": [],
+      "review_status": "reviewed",
+      "disposition": "recreate_from_source",
+      "limitations": []
+    },
+    {
+      "image_id": "IMG-002",
+      "pdf_page": 3,
+      "object_index": "page-3-visual-1",
+      "asset_path": "assets/images/img-002.png",
+      "asset_type": "diagram",
+      "description": "Synthetic process diagram containing a source-company logo",
+      "visible_text": ["Input", "Process", "Output"],
+      "evidence_ids": [],
+      "review_status": "reviewed",
+      "disposition": "use_as_is",
+      "limitations": []
+    }
+  ]
+}

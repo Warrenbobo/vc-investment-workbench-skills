@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:media-asset-organizer:entity-taxonomy:1.0.0",
+  "title": "Controlled Entity Taxonomy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "entity_types",
+    "relationships"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "entity_types": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "company",
+          "product",
+          "product_series",
+          "brand",
+          "customer",
+          "award",
+          "qualification_or_certification",
+          "factory_or_site",
+          "equipment",
+          "technology",
+          "application_scenario",
+          "market_segment",
+          "industry",
+          "competitor",
+          "business_model"
+        ]
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "depicts",
+          "mentions",
+          "evidences",
+          "compares",
+          "belongs_to"
+        ]
+      }
+    }
+  }
+}

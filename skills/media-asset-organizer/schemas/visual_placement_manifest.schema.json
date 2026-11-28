@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:media-asset-organizer:visual-placement-manifest:1.0.0",
+  "title": "Writing-task Visual Placement Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "writing_task_id",
+    "target",
+    "layout",
+    "placements"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "writing_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "slide",
+            "document_section"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "layout": {
+      "type": "string",
+      "minLength": 1
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "placement_id",
+          "image_id",
+          "entity_id",
+          "role",
+          "fit",
+          "status"
+        ],
+        "properties": {
+          "placement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^IMG-[0-9]{6,}$"
+          },
+          "entity_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^ENT-[A-Z0-9][A-Z0-9_-]*$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fit": {
+            "enum": [
+              "contain",
+              "cover",
+              "fill",
+              "original",
+              "not_applicable"
+            ]
+          },
+          "crop": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "caption": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_occurrence_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "derivative_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "conditional",
+              "asset_gap"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "ready"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "image_id": {
+                  "type": "string",
+                  "pattern": "^IMG-[0-9]{6,}$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "asset_gap"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "image_id": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
