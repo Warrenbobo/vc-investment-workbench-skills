@@ -3,7 +3,7 @@
   "name": "vc-investment",
   "version": "1.0.0",
   "description": "VC 阶段股权投资分析技能套件（Agent Skills）：覆盖项目筛选、原始材料解析、公司知识库、三支柱投资评估与 IC 报告产出全链路，含 A 股/美股估值数据获取与 IPO 辅导备案查询。文档解析与语音转录依赖推荐配套 MinerU / Whisper，非本插件内提供。",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "keywords": [
     "vc",
     "investment",

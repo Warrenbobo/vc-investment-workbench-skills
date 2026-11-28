@@ -4,7 +4,7 @@
 
 - Validate any user-supplied Markdown template first. If supplied and suitable, use it; do not ask whether to use the default.
 - Template 来源分两类：① 内置默认模板 `assets/templates/`（`default_ic_deck_template.md` + `default_visual_template.html`，内置于本 skill，可供用户选用）；② 项目级模板 `<project_root>/templates/`（当前项目用户提供的 sample 与 extracted template）。当两类模板并存时，不静默选择：列出候选让用户确认（项目级模板通常更贴合当前项目，可优先呈现，但最终由用户定夺）。
-- Otherwise ask: **“Do you want to upload an IC Deck Markdown template, or use the configured default?”** Before offering the bundled default, verify `assets/templates/default_ic_deck_template.md` and `assets/templates/template_manifest.json`, including SHA-256 equality. The default is the latest user-supplied `ic-deck-template-hongjun-1028.md`; it is slide-oriented, Chinese, and specific to hard-tech core-chip investment proposals.
+- Otherwise ask: **“Do you want to upload an IC Deck Markdown template, or use the configured default?”** Before offering the bundled default, verify `assets/templates/default_ic_deck_template.md` and `assets/templates/template_manifest.json`, including SHA-256 equality. The bundled default is `assets/templates/default_ic_deck_template.md`; it is slide-oriented, Chinese, and specific to hard-tech core-chip investment proposals.
 - Record selected template path/attachment, version/checksum, source/author if known, explicit user authorization, template mode and output-language rule. Never silently fall back to examples.
 - If only a source IC Deck is supplied, use the separate Template Extraction Skill when available, then confirm the extracted template. Do not copy source-case facts into the target deck.
 

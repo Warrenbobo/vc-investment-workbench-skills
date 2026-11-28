@@ -21,7 +21,7 @@ The default is installed at:
 
 `ic-deck-writing/assets/templates/default_ic_deck_template.md`
 
-It is the latest user-supplied `ic-deck-template-hongjun-1028.md`, copied byte-for-byte. Source SHA-256:
+The bundled file is `default_ic_deck_template.md`. Source SHA-256:
 
 `b154bfb83bfa7c130b2a6f29309a61a71fedadc7c193491168a09063f67ecca3`
 

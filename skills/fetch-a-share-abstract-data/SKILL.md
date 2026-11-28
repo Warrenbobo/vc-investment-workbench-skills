@@ -31,16 +31,17 @@ description: Use when 获取 A股（沪深京）估值倍数（PE/PB/PEG/PS/市�
 `scripts/` 是模块包，入口为 `scripts/client.py`。`execute_code` 内核不含 skill 的 scripts 路径，**必须先插入 skill 目录**：
 
 ```python
-# execute_code 中调用；skill_dir 取自身份：skill_view(name=...) 返回的 skill_dir 字段
+# execute_code 中调用。先 skill_view(name="fetch-a-share-abstract-data")，
+# 用返回的 skill_dir 字段，不要写本机绝对路径、用户名或 profile 名。
 import sys
-sys.path.insert(0, r"C:\Users\Boice\AppData\Local\hermes\profiles\warren-lpilot-alpha\skills\investment\fetch-a-share-abstract-data")
+sys.path.insert(0, skill_dir)
 from scripts.client import get_a_stock_daily_valuation, get_a_stock_valuation_quantile
 
 df = get_a_stock_daily_valuation("002044", days=5)      # 最近5个交易日估值
 stats = get_a_stock_valuation_quantile("002044")         # 1/3/5年分位统计
 ```
 
-路径不硬编码的等价做法：先用 `skill_view` 读出 `skill_dir`，再 `sys.path.insert(0, <skill_dir>)` 后 import。若走 `terminal`：`cd <skill_dir>` 后 `python -c "from scripts.client import ..."` 同样可行（当前目录在 sys.path）。
+若走 `terminal`：`cd <skill_dir>` 后 `python -c "from scripts.client import ..."`（当前目录在 `sys.path`）。`<skill_dir>` 同样只来自 `skill_view` 的返回值。
 
 > ⚠️ 本层 scripts 被修改后，`execute_code` 的持久 kernel 可能仍在用旧模块缓存——重测时给 `execute_code` 加 `reset=true`，否则改动不生效。
 
@@ -81,12 +82,12 @@ for w in stats["windows"]:                       # stats["notes"] 看哪些窗�
           ps["current"], ps["current_percentile"], pe["q1"], pe["q2"], pe["q3"])
 
 # 3) 标的估值 vs 可比公司历史分位（倍数 → 分位）
-pct = get_target_valuation_percentile("603297", target_pe=75.0, years=3)
-print(f"PE 75x 处于永新光学近3年历史分位: {pct['target_pe']['percentile']}%")
+pct = get_target_valuation_percentile("002044", target_pe=30.0, years=3)
+print(f"PE 30x 处于该代码近3年历史分位: {pct['target_pe']['percentile']}%")
 print(f"是否触发 above_90pct: {pct['target_pe']['above_90pct']}")
 
 # 4) 目标分位反查对应倍数（分位 → 倍数）
-anchor = get_valuation_at_percentile("603297", pe_percentile=90, ps_percentile=50, years=3)
+anchor = get_valuation_at_percentile("002044", pe_percentile=90, ps_percentile=50, years=3)
 print(f"90% 分位 PE: {anchor['pe']['value']}")
 print(f"50% 分位 PS: {anchor['ps']['value']}")
 
