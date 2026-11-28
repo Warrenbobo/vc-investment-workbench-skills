@@ -117,7 +117,7 @@
 
 | 你希望做到的事 | 推荐搭配的 skill |
 |---|---|
-| 把投委会 Deck 渲染成可演示的 HTML 幻灯片 | `frontend-slides` |
+| 把 Deck 渲染成可演示的 HTML 幻灯片 | `frontend-slides` |
 | 把 HTML 幻灯片导出为可编辑的 PowerPoint | `html2pptx` |
 | 把 HTML 幻灯片或报告导出为 PDF | `html-to-pdf` |
 | 把 Markdown 投资建议书导出为 Word | `md-to-docx` |
